@@ -6,3 +6,4 @@ node_modules/
 *.zip
 *.mp4
 evidence/
+/24001010418-*.sql

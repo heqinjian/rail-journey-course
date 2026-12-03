@@ -30,3 +30,7 @@
 设置 LLM_API_KEY、LLM_BASE_URL 和 LLM_MODEL 后可接入兼容 Chat Completions 的模型服务。API 密钥留在服务端。未配置时提示服务暂不可用，本次验证了未配置分支。
 
 [公开源码仓库](https://github.com/heqinjian/rail-journey-course) · [接口文档](backend/he_interface.md) · [数据库文档](backend/he_database.md) · [提示词记录](heqinjian_prompt.md)
+ 
+## 演示视频录制顺序
+
+建议一次连续录制约 2 分钟，由本人出镜或配音。前 15 秒介绍课程项目和演示数据。接下来约 45 秒展示首页往返查询、车次详情、预订、取消及余票变化。再用 35 秒展示后台仪表盘、公告搜索与编辑。最后约 25 秒说明车站词库复用、AI 生成图标、密码哈希和大模型配置状态。录制时使用已创建的演示账号，保存为学号-姓名.mp4。
