@@ -138,12 +138,27 @@ function yuan_index() {
   const yuan_highlights = [['乘着铁路，去远方','查车次、选路线，把下一站安排好。'],['下一站，说走就走','从跨城通勤到周末旅行，先选一趟合适的车。'],['周末上车，换个风景','从热门路线出发，找到下一段旅程。']];
   yuan_main.innerHTML = `<section class="yuan_hero"><div class="yuan_shell"><div class="yuan_intro"><div class="yuan_kicker">铁路出行</div><h1></h1><p></p></div>
   <div class="yuan_dots" aria-label="切换首页推荐">${yuan_highlights.map((_,yuan_index) => `<button type="button" aria-label="推荐 ${yuan_index+1}"></button>`).join('')}</div></div></section>
-  <section class="yuan_shell yuan_booking" aria-label="车票查询"><div class="yuan_tabs"><button aria-pressed="true" type="button">单程</button><button aria-pressed="false" type="button">往返</button></div>
-  ${yuan_trainForm(yuan_params,true)}</section>
+  <section class="yuan_shell yuan_booking" aria-label="出行查询">
+  <div class="yuan_tabs yuan_servicesTabs"><button type="button" aria-pressed="true" data-service="tickets">车票</button><button type="button" aria-pressed="false" data-service="tools">常用查询</button><button type="button" aria-pressed="false" data-service="orders">退改签与订单</button></div>
+  <div data-service-panel="tickets"><div class="yuan_tabs yuan_tripTabs"><button aria-pressed="true" type="button">单程</button><button aria-pressed="false" type="button">往返</button></div>
+  ${yuan_trainForm(yuan_params,true)}</div>
+  <div data-service-panel="tools" hidden><form class="yuan_fields" action="/list.html"><label>车次号<input name="q" required placeholder="如 G8015"></label><label>乘车日期<input type="date" name="date" min="${yuan_today()}" value="${yuan_today()}" required></label><button class="yuan_button" type="submit">查时刻和经停站</button>${yuan_button('出行指南','/guide.html',true)}</form></div>
+  <div data-service-panel="orders" hidden><div class="yuan_row"><p>登录后可查询或取消模拟订单。</p>${yuan_button('查看我的订单','/orders.html')}</div></div></section>
   <section class="yuan_shell yuan_section"><div class="yuan_heading"><div><h2>出行服务</h2><p>从查车到上车，安排每一步。</p></div></div>
   <div class="yuan_cards">${yuan_services.map(([yuan_icon,yuan_title,yuan_desc,yuan_path]) => `<a class="yuan_card" href="/${yuan_path}.html"><img src="/images/${yuan_icon}.png" alt=""><span><strong>${yuan_title}</strong><small>${yuan_desc}</small></span></a>`).join('')}</div></section>
   <section class="yuan_shell yuan_section"><div class="yuan_heading"><div><h2>热门路线</h2><p>从常用线路开始查票。</p></div>${yuan_button('全部车次','/list.html',true)}</div>
-  <div class="yuan_routes">${[['北京南','上海虹桥'],['大连北','沈阳北'],['广州南','深圳北']].map(([yuan_from,yuan_to]) => `<a class="yuan_card" href="/list.html?${new URLSearchParams({from:yuan_from,to:yuan_to})}"><strong>${yuan_from} → ${yuan_to}</strong><span>查车次 ↗</span></a>`).join('')}</div></section>`;
+  <div class="yuan_routes">${[['北京南','上海虹桥'],['大连北','沈阳北'],['广州南','深圳北']].map(([yuan_from,yuan_to]) => `<a class="yuan_card" href="/list.html?${new URLSearchParams({from:yuan_from,to:yuan_to})}"><strong>${yuan_from} → ${yuan_to}</strong><span>查车次 ↗</span></a>`).join('')}</div></section>
+  <section class="yuan_shell yuan_section"><div class="yuan_heading"><h2>最新公告</h2>${yuan_button('全部公告','/guide.html',true)}</div>
+  <div class="yuan_panel" id="yuan_homeNotices" aria-live="polite">正在加载公告…</div></section>`;
+  yuan_api('/notices').then(yuan_notices => {
+    yuan_el('#yuan_homeNotices').innerHTML = yuan_notices.slice(-3).reverse().map(yuan_notice =>
+      `<details class="yuan_accordion"><summary>${yuan_esc(yuan_notice.yuan_title)}</summary><p>${yuan_esc(yuan_notice.yuan_body)}</p></details>`).join('') || '<p>暂无公告</p>';
+  }).catch(() => { yuan_el('#yuan_homeNotices').textContent = '公告暂不可用。'; });
+  const yuan_servicesTabs = yuan_all('[data-service]');
+  yuan_servicesTabs.forEach(yuan_tab => { yuan_tab.onclick = () => {
+    yuan_servicesTabs.forEach(yuan_other => yuan_other.setAttribute('aria-pressed',String(yuan_other === yuan_tab)));
+    yuan_all('[data-service-panel]').forEach(yuan_panel => { yuan_panel.hidden = yuan_panel.dataset.servicePanel !== yuan_tab.dataset.service; });
+  }; });
   const yuan_dots = yuan_all('.yuan_dots button');
   let yuan_active = 0;
   const yuan_show = (yuan_index) => {
@@ -157,7 +172,7 @@ function yuan_index() {
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
     if (!document.hidden && !yuan_el('.yuan_hero').matches(':hover') && !yuan_el('.yuan_dots').contains(document.activeElement)) yuan_show((yuan_active + 1) % yuan_highlights.length);
   }, 6500);
-  const yuan_tabs = yuan_all('.yuan_tabs button');
+  const yuan_tabs = yuan_all('.yuan_tripTabs button');
   yuan_tabs.forEach((yuan_tab,yuan_index) => { yuan_tab.onclick = () => {
     yuan_tabs.forEach(yuan_other => yuan_other.setAttribute('aria-pressed',String(yuan_other === yuan_tab)));
     const yuan_return = yuan_el('[name=return]');

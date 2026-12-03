@@ -60,8 +60,8 @@ yuan_api.post(['/auth/register','/admin/register'], async (yuan_req, yuan_res) =
 });
 yuan_api.post(['/auth/login','/admin/login'], async (yuan_req, yuan_res) => {
   const [yuan_user] = await yuan_query('SELECT * FROM yuan_users WHERE yuan_username=?', [yuan_text(yuan_req.body.username, 40)]);
-  const yuan_secret = yuan_text(yuan_req.body.password, 72);
-  yuan_require(yuan_user && yuan_passwordMatches(yuan_req.body.password?.length === yuan_secret.length ? yuan_secret : String(yuan_req.body.password || '').slice(0, 72), yuan_user.yuan_password), '账号或密码错误', 401);
+  const yuan_secret = yuan_req.body.password;
+  yuan_require(yuan_user && typeof yuan_secret === 'string' && yuan_secret.length <= 72 && yuan_passwordMatches(yuan_secret, yuan_user.yuan_password), '账号或密码错误', 401);
   if (yuan_req.path.startsWith('/admin')) yuan_require(yuan_user.yuan_role === 'admin', '需要管理员权限', 403);
   yuan_authResult(yuan_res, yuan_user);
 });

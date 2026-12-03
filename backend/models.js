@@ -18,5 +18,5 @@ export function yuan_passwordMatches(yuan_value, yuan_hash) {
   return timingSafeEqual(Buffer.from(yuan_password(yuan_value, yuan_hash.split(':')[0])), Buffer.from(yuan_hash));
 }
 export const yuan_trainSelect = `SELECT t.*, f.yuan_name AS yuan_origin, g.yuan_name AS yuan_destination,
- t.yuan_capacity - (SELECT COUNT(*) FROM yuan_orders o WHERE o.yuan_train=t.yuan_id AND o.yuan_date=? AND o.yuan_active=1) AS yuan_remaining
+ GREATEST(0, CAST(t.yuan_capacity AS SIGNED) - (SELECT COUNT(*) FROM yuan_orders o WHERE o.yuan_train=t.yuan_id AND o.yuan_date=? AND o.yuan_active=1)) AS yuan_remaining
  FROM yuan_trains t JOIN yuan_stations f ON f.yuan_id=t.yuan_from JOIN yuan_stations g ON g.yuan_id=t.yuan_to`;
