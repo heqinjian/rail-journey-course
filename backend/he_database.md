@@ -24,9 +24,10 @@ CREATE TABLE IF NOT EXISTS yuan_notices (
 );
 CREATE TABLE IF NOT EXISTS yuan_users (
  yuan_id INT AUTO_INCREMENT PRIMARY KEY, yuan_username VARCHAR(40) NOT NULL UNIQUE,
- yuan_password VARCHAR(160) NOT NULL, yuan_name VARCHAR(50) NOT NULL,
+ yuan_password VARCHAR(193) NOT NULL, yuan_name VARCHAR(50) NOT NULL,
  yuan_role ENUM('user','admin') NOT NULL DEFAULT 'user'
 );
+ALTER TABLE yuan_users MODIFY yuan_password VARCHAR(193) NOT NULL;
 CREATE TABLE IF NOT EXISTS yuan_orders (
  yuan_id INT AUTO_INCREMENT PRIMARY KEY, yuan_user INT NOT NULL, yuan_train INT NOT NULL,
  yuan_date DATE NOT NULL, yuan_active TINYINT NOT NULL DEFAULT 1,
@@ -60,7 +61,7 @@ INSERT IGNORE INTO yuan_notices VALUES
  (7,'行程助手服务说明','配置大模型后，可根据行程和偏好生成出行规划。','服务'),
  (8,'课程演示数据说明','本站车次、价格、席位均为课程测试数据。','服务');
 
-INSERT IGNORE INTO yuan_users (yuan_username,yuan_password,yuan_name) VALUES
+INSERT INTO yuan_users (yuan_username,yuan_password,yuan_name) VALUES
  ('sample_rail_1','1992c906d86bd00194760a892eb657ad:28c421b6fad71b0b1004e80607d4bd73ebc10ac7644f79f349eaa118c47f08daeade45ba37294939870790cd04580b273df08a7a4ed04311ecf60bfcd4c96efe','京沪通勤'),
  ('sample_rail_2','bb0fbe2ec03901127731a0b40036fc71:bd924341f139a7f036751d23ee1da25fe90804fb835e2b136626007f8e27bec05d74e173b7764bf3ca228001d30f0d9d1c96feb65deb49781658a7002e60bbef','沪宁访客'),
  ('sample_rail_3','e769640562588edd7fe12159833ba496:487f4e7df953226968a0e120ea0a2c4821c4c711b929276a19918ea3f9516ee87d2e8744df333bdc908a791d177e8438dd18d43f3daa67ab7d9a16dd12c3a034','滨城学生'),
@@ -68,7 +69,7 @@ INSERT IGNORE INTO yuan_users (yuan_username,yuan_password,yuan_name) VALUES
  ('sample_rail_5','07560fb9a0ba90b3da62311d1668cdca:8b38d367455686e084799524203f3af4fc26a5be20211e111ced3df436c84a2562c14cdee9bded0fb25b17df8bcb3c6f34361e11300694d5cfc495fc7c637cd7','杭城旅客'),
  ('sample_rail_6','a70bd0a438a22f455ed9458e8da68776:b119ce860a7c6b3d359d64bc40931f083dc25f2823effd20de9d3868b5b52cf4499cc75fd17e94eba2a5ce22afc768911fa52798c885c482708b7622bc4c2c94','深广通勤'),
  ('sample_rail_7','124cf003c67f2221634dc8f8b1a7b9f5:d47ddbc097b105d0d84c2b767c84725c356d2fc283b2182106d7664487e5724337681571e98e919ea0c06d3564e0b3a72c4171b9408472b03c2618fa328ba806','南站旅客'),
- ('sample_rail_8','768529cedfebc9bc529a4f906d710fdf:2c2691e4017afc8d259a354fe0151547dd3eb04c5aebda55e2c3e7db7bf7381c197221812754d6aef988f06c2e4175d902d02b385c8d362f163f18e5edc62a23','铁路摄影');
+ ('sample_rail_8','768529cedfebc9bc529a4f906d710fdf:2c2691e4017afc8d259a354fe0151547dd3eb04c5aebda55e2c3e7db7bf7381c197221812754d6aef988f06c2e4175d902d02b385c8d362f163f18e5edc62a23','铁路摄影') ON DUPLICATE KEY UPDATE yuan_password=VALUES(yuan_password);
 INSERT INTO yuan_orders (yuan_user,yuan_train,yuan_date,yuan_active,yuan_price,yuan_snapshot)
 SELECT u.yuan_id,t.yuan_id,'2025-10-01',0,t.yuan_price,CONCAT(t.yuan_number,' · 历史演示订单') FROM yuan_users u JOIN yuan_trains t ON t.yuan_id=1 WHERE u.yuan_username='sample_rail_1' AND NOT EXISTS (SELECT 1 FROM yuan_orders o WHERE o.yuan_user=u.yuan_id AND o.yuan_date='2025-10-01');
 INSERT INTO yuan_orders (yuan_user,yuan_train,yuan_date,yuan_active,yuan_price,yuan_snapshot)
