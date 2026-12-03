@@ -17,4 +17,4 @@ yuan_app.use((yuan_error, yuan_req, yuan_res, yuan_next) => {
   if (yuan_status === 500) console.error(yuan_error.code || yuan_error.message);
   yuan_res.status(yuan_status).json({code: yuan_status, msg: yuan_conflict ? '数据重复或存在关联记录' : yuan_status === 500 ? '服务暂不可用' : yuan_error.message, data: null});
 });
-yuan_app.listen(9418, () => console.log('铁旅通 http://localhost:9418'));
+yuan_app.listen(9418, () => console.log('铁路出行 http://localhost:9418'));

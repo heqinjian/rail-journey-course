@@ -60,11 +60,11 @@ function yuan_form(yuan_selector, yuan_action) {
 const yuan_feedback = '<p id="yuan_status" role="status" class="yuan_status"></p>';
 const yuan_links = [['index','首页'],['list','车票查询'],['orders','我的订单'],['guide','出行指南'],['assistant','行程助手']];
 yuan_el('#yuan_header').className = 'yuan_header';
-yuan_el('#yuan_header').innerHTML = `<div class="yuan_shell"><a href="/index.html" class="yuan_brand"><img src="/images/train.png" alt=""><span>铁旅通<small>RAIL JOURNEY</small></span></a>
+yuan_el('#yuan_header').innerHTML = `<div class="yuan_shell"><a href="/index.html" class="yuan_brand"><img src="/images/train.png" alt=""><span>铁路出行</span></a>
 <nav aria-label="主导航">${yuan_links.map(([yuan_path,yuan_label]) => `<a href="/${yuan_path}.html" ${yuan_path === yuan_page ? 'class="yuan_current" aria-current="page"' : ''}>${yuan_label}</a>`).join('')}</nav>
 <div class="yuan_actions">${yuan_saved('user','') ? yuan_button('个人中心','/profile.html',true) : '<a href="/login.html">登录</a>' + yuan_button('注册','/register.html')}</div></div>`;
 yuan_el('#yuan_footer').className = 'yuan_footer';
-yuan_el('#yuan_footer').innerHTML = `<div class="yuan_shell"><div><strong>铁旅通</strong><p>《高级网页设计 I》课程项目 · 车次、票价与席位均为演示数据。</p></div>
+yuan_el('#yuan_footer').innerHTML = `<div class="yuan_shell"><div><strong>铁路出行</strong><p>《高级网页设计 I》课程项目 · 车次、票价与席位均为演示数据。</p></div>
 <nav aria-label="页脚导航"><a href="/profile.html">个人中心</a><a href="/guide.html">出行指南</a><a href="/admin.html">后台管理</a><a href="/admin-login.html">后台登录</a><a href="/admin-register.html">后台注册</a></nav></div>
 <button class="yuan_soft yuan_top" type="button" hidden>返回顶部 ↑</button>`;
 const yuan_top = yuan_el('.yuan_top');
