@@ -1,0 +1,21 @@
+/* 何秦剑 | 24001010418 | 2026-12-07 | Doubao */
+/* 信用信息入口页：1150px 白底面板 + 两个公示入口卡片 + 平台声明 */
+
+.he_inner .he_creditWrap{width:1150px;margin:0 auto;padding:0 0 50px}
+.he_inner .he_qCrumb{height:50px;line-height:50px;font-size:12px;color:#666}
+
+.he_inner .he_creditPanel{background:#fff;border:1px solid #e1e1e1;padding:26px 30px 30px}
+.he_inner .he_creditEntry{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:26px}
+.he_inner .he_creditCard{border:1px solid #e1e1e1;padding:20px}
+.he_inner .he_creditCard h3{font-size:15px;font-weight:700;color:#3b99fc;margin:0 0 10px}
+.he_inner .he_creditCard p{font-size:13px;color:#999;margin:0}
+
+.he_inner .he_creditTitle{text-align:center;font-size:18px;font-weight:700;color:#333;margin:10px 0 18px}
+.he_inner .he_creditNotice p{font-size:14px;line-height:30px;color:#444;text-align:justify;margin:0 0 12px}
+.he_inner .he_creditList{margin:0 0 12px;padding-left:24px;font-size:14px;line-height:30px;color:#444}
+.he_inner .he_creditList li{margin:0 0 4px}
+
+@media (max-width:640px){
+  .he_inner .he_creditWrap{max-width:100%}
+  .he_inner .he_creditEntry{grid-template-columns:1fr}
+}

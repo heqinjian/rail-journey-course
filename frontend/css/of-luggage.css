@@ -1,0 +1,19 @@
+/* 何秦剑 | 24001010418 | 2026-12-07 | Doubao */
+/* 便民托运文章页：按 www.12306.cn/index/view/station/hand.html 1440 宽实测版式
+   文章框沿用 .he_ofArticle（1150px、左右 40px 内边距，内容宽 1070、起始 x=185） */
+.he_inner .he_lugArticle{padding-bottom:0}
+.he_inner .he_lugTitle{font-size:20px;line-height:34px;font-weight:700;color:#333;text-align:center;margin:0 0 20px;padding:0}
+.he_inner .he_lugCont{padding:0}
+.he_inner .he_lugPara{font-size:14px;line-height:22px;font-weight:400;color:#333;margin:20px 0 0}
+.he_inner .he_lugSub{font-weight:400}
+.he_inner .he_lugTableTit{font-size:20px;line-height:34px;font-weight:700;color:#333;text-align:center;margin:0 0 20px}
+.he_inner .he_lugTableBox{clear:both;overflow:hidden}
+.he_inner .he_lugTableBox table{width:400px;text-align:center;border-collapse:collapse;font-size:14px;line-height:21px;float:left}
+.he_inner .he_lugTableBox table:first-child{margin-left:50px}
+.he_inner .he_lugTableBox table:last-child{float:right;margin-right:50px}
+.he_inner .he_lugTableBox th,.he_inner .he_lugTableBox td{border:1px solid #dcdcdc;padding:0;color:#333}
+.he_inner .he_lugTableBox th{font-weight:700;background:#fff}
+.he_inner .he_lugTableBox th:first-child,.he_inner .he_lugTableBox td:first-child{width:200px}
+@media (max-width:1200px){
+  .he_inner .he_lugTableBox table{float:none;margin:0 auto 20px}
+}

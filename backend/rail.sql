@@ -1,39 +1,39 @@
 -- 何秦剑 | 24001010418 | 2026-12-03 | Codex GPT-6
-CREATE TABLE IF NOT EXISTS yuan_stations (
- yuan_id INT AUTO_INCREMENT PRIMARY KEY, yuan_name VARCHAR(50) NOT NULL UNIQUE,
- yuan_city VARCHAR(50) NOT NULL, yuan_pinyin VARCHAR(80) NOT NULL
+CREATE TABLE IF NOT EXISTS he_stations (
+ he_id INT AUTO_INCREMENT PRIMARY KEY, he_name VARCHAR(50) NOT NULL UNIQUE,
+ he_city VARCHAR(50) NOT NULL, he_pinyin VARCHAR(80) NOT NULL
 );
-CREATE TABLE IF NOT EXISTS yuan_trains (
- yuan_id INT AUTO_INCREMENT PRIMARY KEY, yuan_number VARCHAR(12) NOT NULL UNIQUE,
- yuan_from INT NOT NULL, yuan_to INT NOT NULL, yuan_departure CHAR(5) NOT NULL,
- yuan_arrival CHAR(5) NOT NULL, yuan_price DECIMAL(8,2) UNSIGNED NOT NULL,
- yuan_capacity INT UNSIGNED NOT NULL, yuan_stops VARCHAR(240) NOT NULL,
- FOREIGN KEY (yuan_from) REFERENCES yuan_stations(yuan_id),
- FOREIGN KEY (yuan_to) REFERENCES yuan_stations(yuan_id)
+CREATE TABLE IF NOT EXISTS he_trains (
+ he_id INT AUTO_INCREMENT PRIMARY KEY, he_number VARCHAR(12) NOT NULL UNIQUE,
+ he_from INT NOT NULL, he_to INT NOT NULL, he_departure CHAR(5) NOT NULL,
+ he_arrival CHAR(5) NOT NULL, he_price DECIMAL(8,2) UNSIGNED NOT NULL,
+ he_capacity INT UNSIGNED NOT NULL, he_stops VARCHAR(240) NOT NULL,
+ FOREIGN KEY (he_from) REFERENCES he_stations(he_id),
+ FOREIGN KEY (he_to) REFERENCES he_stations(he_id)
 );
-CREATE TABLE IF NOT EXISTS yuan_notices (
- yuan_id INT AUTO_INCREMENT PRIMARY KEY, yuan_title VARCHAR(100) NOT NULL,
- yuan_body TEXT NOT NULL, yuan_category VARCHAR(16) NOT NULL
+CREATE TABLE IF NOT EXISTS he_notices (
+ he_id INT AUTO_INCREMENT PRIMARY KEY, he_title VARCHAR(100) NOT NULL,
+ he_body TEXT NOT NULL, he_category VARCHAR(16) NOT NULL
 );
-CREATE TABLE IF NOT EXISTS yuan_users (
- yuan_id INT AUTO_INCREMENT PRIMARY KEY, yuan_username VARCHAR(40) NOT NULL UNIQUE,
- yuan_password VARCHAR(193) NOT NULL, yuan_name VARCHAR(50) NOT NULL,
- yuan_role ENUM('user','admin') NOT NULL DEFAULT 'user'
+CREATE TABLE IF NOT EXISTS he_users (
+ he_id INT AUTO_INCREMENT PRIMARY KEY, he_username VARCHAR(40) NOT NULL UNIQUE,
+ he_password VARCHAR(193) NOT NULL, he_name VARCHAR(50) NOT NULL,
+ he_role ENUM('user','admin') NOT NULL DEFAULT 'user'
 );
-ALTER TABLE yuan_users MODIFY yuan_password VARCHAR(193) NOT NULL;
-CREATE TABLE IF NOT EXISTS yuan_orders (
- yuan_id INT AUTO_INCREMENT PRIMARY KEY, yuan_user INT NOT NULL, yuan_train INT NOT NULL,
- yuan_date DATE NOT NULL, yuan_active TINYINT NOT NULL DEFAULT 1,
- yuan_price DECIMAL(8,2) NOT NULL, yuan_snapshot VARCHAR(220) NOT NULL,
- FOREIGN KEY (yuan_user) REFERENCES yuan_users(yuan_id),
- FOREIGN KEY (yuan_train) REFERENCES yuan_trains(yuan_id), INDEX (yuan_train,yuan_date,yuan_active)
+ALTER TABLE he_users MODIFY he_password VARCHAR(193) NOT NULL;
+CREATE TABLE IF NOT EXISTS he_orders (
+ he_id INT AUTO_INCREMENT PRIMARY KEY, he_user INT NOT NULL, he_train INT NOT NULL,
+ he_date DATE NOT NULL, he_active TINYINT NOT NULL DEFAULT 1,
+ he_price DECIMAL(8,2) NOT NULL, he_snapshot VARCHAR(220) NOT NULL,
+ FOREIGN KEY (he_user) REFERENCES he_users(he_id),
+ FOREIGN KEY (he_train) REFERENCES he_trains(he_id), INDEX (he_train,he_date,he_active)
 );
-INSERT IGNORE INTO yuan_stations VALUES
+INSERT IGNORE INTO he_stations VALUES
  (1,'北京南','北京','beijingnan'),(2,'上海虹桥','上海','shanghaihongqiao'),
  (3,'大连北','大连','dalianbei'),(4,'沈阳北','沈阳','shenyangbei'),
  (5,'杭州东','杭州','hangzhoudong'),(6,'南京南','南京','nanjingnan'),
  (7,'广州南','广州','guangzhounan'),(8,'深圳北','深圳','shenzhenbei');
-INSERT IGNORE INTO yuan_trains VALUES
+INSERT IGNORE INTO he_trains VALUES
  (1,'G1',1,2,'09:00','13:29',553,48,'北京南、济南西、南京南、上海虹桥'),
  (2,'G3',1,2,'14:00','18:36',553,36,'北京南、济南西、南京南、上海虹桥'),
  (3,'G2',2,1,'09:00','13:29',553,40,'上海虹桥、南京南、济南西、北京南'),
@@ -44,7 +44,7 @@ INSERT IGNORE INTO yuan_trains VALUES
  (8,'G8020',4,3,'15:02','17:10',175,42,'沈阳北、辽阳、营口东、大连北'),
  (9,'G11',1,2,'12:00','16:41',598,24,'北京南、济南西、徐州东、上海虹桥'),
  (10,'D5',1,2,'18:10','23:05',488,12,'北京南、南京南、上海虹桥');
-INSERT IGNORE INTO yuan_notices VALUES
+INSERT IGNORE INTO he_notices VALUES
  (1,'购票前如何查询车次？','在查票页填写出发站、到达站和出发日期，也可以直接输入车次号。','购票'),
  (2,'模拟订单如何取消？','登录后进入我的订单，找到已预订的订单并点击取消。','订单'),
  (3,'建议提前到达车站','给安检和检票留出时间。实际乘车请查看车站公告与车票信息。','乘车'),
@@ -54,7 +54,7 @@ INSERT IGNORE INTO yuan_notices VALUES
  (7,'行程助手服务说明','配置大模型后，可根据行程和偏好生成出行规划。','服务'),
  (8,'课程演示数据说明','本站车次、价格、席位均为课程测试数据。','服务');
 
-INSERT INTO yuan_users (yuan_username,yuan_password,yuan_name) VALUES
+INSERT INTO he_users (he_username,he_password,he_name) VALUES
  ('sample_rail_1','1992c906d86bd00194760a892eb657ad:28c421b6fad71b0b1004e80607d4bd73ebc10ac7644f79f349eaa118c47f08daeade45ba37294939870790cd04580b273df08a7a4ed04311ecf60bfcd4c96efe','京沪通勤'),
  ('sample_rail_2','bb0fbe2ec03901127731a0b40036fc71:bd924341f139a7f036751d23ee1da25fe90804fb835e2b136626007f8e27bec05d74e173b7764bf3ca228001d30f0d9d1c96feb65deb49781658a7002e60bbef','沪宁访客'),
  ('sample_rail_3','e769640562588edd7fe12159833ba496:487f4e7df953226968a0e120ea0a2c4821c4c711b929276a19918ea3f9516ee87d2e8744df333bdc908a791d177e8438dd18d43f3daa67ab7d9a16dd12c3a034','滨城学生'),
@@ -62,20 +62,20 @@ INSERT INTO yuan_users (yuan_username,yuan_password,yuan_name) VALUES
  ('sample_rail_5','07560fb9a0ba90b3da62311d1668cdca:8b38d367455686e084799524203f3af4fc26a5be20211e111ced3df436c84a2562c14cdee9bded0fb25b17df8bcb3c6f34361e11300694d5cfc495fc7c637cd7','杭城旅客'),
  ('sample_rail_6','a70bd0a438a22f455ed9458e8da68776:b119ce860a7c6b3d359d64bc40931f083dc25f2823effd20de9d3868b5b52cf4499cc75fd17e94eba2a5ce22afc768911fa52798c885c482708b7622bc4c2c94','深广通勤'),
  ('sample_rail_7','124cf003c67f2221634dc8f8b1a7b9f5:d47ddbc097b105d0d84c2b767c84725c356d2fc283b2182106d7664487e5724337681571e98e919ea0c06d3564e0b3a72c4171b9408472b03c2618fa328ba806','南站旅客'),
- ('sample_rail_8','768529cedfebc9bc529a4f906d710fdf:2c2691e4017afc8d259a354fe0151547dd3eb04c5aebda55e2c3e7db7bf7381c197221812754d6aef988f06c2e4175d902d02b385c8d362f163f18e5edc62a23','铁路摄影') ON DUPLICATE KEY UPDATE yuan_password=VALUES(yuan_password);
-INSERT INTO yuan_orders (yuan_user,yuan_train,yuan_date,yuan_active,yuan_price,yuan_snapshot)
-SELECT u.yuan_id,t.yuan_id,'2025-10-01',0,t.yuan_price,CONCAT(t.yuan_number,' · 历史演示订单') FROM yuan_users u JOIN yuan_trains t ON t.yuan_id=1 WHERE u.yuan_username='sample_rail_1' AND NOT EXISTS (SELECT 1 FROM yuan_orders o WHERE o.yuan_user=u.yuan_id AND o.yuan_date='2025-10-01');
-INSERT INTO yuan_orders (yuan_user,yuan_train,yuan_date,yuan_active,yuan_price,yuan_snapshot)
-SELECT u.yuan_id,t.yuan_id,'2025-10-02',0,t.yuan_price,CONCAT(t.yuan_number,' · 历史演示订单') FROM yuan_users u JOIN yuan_trains t ON t.yuan_id=2 WHERE u.yuan_username='sample_rail_2' AND NOT EXISTS (SELECT 1 FROM yuan_orders o WHERE o.yuan_user=u.yuan_id AND o.yuan_date='2025-10-02');
-INSERT INTO yuan_orders (yuan_user,yuan_train,yuan_date,yuan_active,yuan_price,yuan_snapshot)
-SELECT u.yuan_id,t.yuan_id,'2025-10-03',0,t.yuan_price,CONCAT(t.yuan_number,' · 历史演示订单') FROM yuan_users u JOIN yuan_trains t ON t.yuan_id=3 WHERE u.yuan_username='sample_rail_3' AND NOT EXISTS (SELECT 1 FROM yuan_orders o WHERE o.yuan_user=u.yuan_id AND o.yuan_date='2025-10-03');
-INSERT INTO yuan_orders (yuan_user,yuan_train,yuan_date,yuan_active,yuan_price,yuan_snapshot)
-SELECT u.yuan_id,t.yuan_id,'2025-10-04',0,t.yuan_price,CONCAT(t.yuan_number,' · 历史演示订单') FROM yuan_users u JOIN yuan_trains t ON t.yuan_id=4 WHERE u.yuan_username='sample_rail_4' AND NOT EXISTS (SELECT 1 FROM yuan_orders o WHERE o.yuan_user=u.yuan_id AND o.yuan_date='2025-10-04');
-INSERT INTO yuan_orders (yuan_user,yuan_train,yuan_date,yuan_active,yuan_price,yuan_snapshot)
-SELECT u.yuan_id,t.yuan_id,'2025-10-05',0,t.yuan_price,CONCAT(t.yuan_number,' · 历史演示订单') FROM yuan_users u JOIN yuan_trains t ON t.yuan_id=5 WHERE u.yuan_username='sample_rail_5' AND NOT EXISTS (SELECT 1 FROM yuan_orders o WHERE o.yuan_user=u.yuan_id AND o.yuan_date='2025-10-05');
-INSERT INTO yuan_orders (yuan_user,yuan_train,yuan_date,yuan_active,yuan_price,yuan_snapshot)
-SELECT u.yuan_id,t.yuan_id,'2025-10-06',0,t.yuan_price,CONCAT(t.yuan_number,' · 历史演示订单') FROM yuan_users u JOIN yuan_trains t ON t.yuan_id=6 WHERE u.yuan_username='sample_rail_6' AND NOT EXISTS (SELECT 1 FROM yuan_orders o WHERE o.yuan_user=u.yuan_id AND o.yuan_date='2025-10-06');
-INSERT INTO yuan_orders (yuan_user,yuan_train,yuan_date,yuan_active,yuan_price,yuan_snapshot)
-SELECT u.yuan_id,t.yuan_id,'2025-10-07',0,t.yuan_price,CONCAT(t.yuan_number,' · 历史演示订单') FROM yuan_users u JOIN yuan_trains t ON t.yuan_id=7 WHERE u.yuan_username='sample_rail_7' AND NOT EXISTS (SELECT 1 FROM yuan_orders o WHERE o.yuan_user=u.yuan_id AND o.yuan_date='2025-10-07');
-INSERT INTO yuan_orders (yuan_user,yuan_train,yuan_date,yuan_active,yuan_price,yuan_snapshot)
-SELECT u.yuan_id,t.yuan_id,'2025-10-08',0,t.yuan_price,CONCAT(t.yuan_number,' · 历史演示订单') FROM yuan_users u JOIN yuan_trains t ON t.yuan_id=8 WHERE u.yuan_username='sample_rail_8' AND NOT EXISTS (SELECT 1 FROM yuan_orders o WHERE o.yuan_user=u.yuan_id AND o.yuan_date='2025-10-08');
+ ('sample_rail_8','768529cedfebc9bc529a4f906d710fdf:2c2691e4017afc8d259a354fe0151547dd3eb04c5aebda55e2c3e7db7bf7381c197221812754d6aef988f06c2e4175d902d02b385c8d362f163f18e5edc62a23','铁路摄影') ON DUPLICATE KEY UPDATE he_password=VALUES(he_password);
+INSERT INTO he_orders (he_user,he_train,he_date,he_active,he_price,he_snapshot)
+SELECT u.he_id,t.he_id,'2025-10-01',0,t.he_price,CONCAT(t.he_number,' · 历史演示订单') FROM he_users u JOIN he_trains t ON t.he_id=1 WHERE u.he_username='sample_rail_1' AND NOT EXISTS (SELECT 1 FROM he_orders o WHERE o.he_user=u.he_id AND o.he_date='2025-10-01');
+INSERT INTO he_orders (he_user,he_train,he_date,he_active,he_price,he_snapshot)
+SELECT u.he_id,t.he_id,'2025-10-02',0,t.he_price,CONCAT(t.he_number,' · 历史演示订单') FROM he_users u JOIN he_trains t ON t.he_id=2 WHERE u.he_username='sample_rail_2' AND NOT EXISTS (SELECT 1 FROM he_orders o WHERE o.he_user=u.he_id AND o.he_date='2025-10-02');
+INSERT INTO he_orders (he_user,he_train,he_date,he_active,he_price,he_snapshot)
+SELECT u.he_id,t.he_id,'2025-10-03',0,t.he_price,CONCAT(t.he_number,' · 历史演示订单') FROM he_users u JOIN he_trains t ON t.he_id=3 WHERE u.he_username='sample_rail_3' AND NOT EXISTS (SELECT 1 FROM he_orders o WHERE o.he_user=u.he_id AND o.he_date='2025-10-03');
+INSERT INTO he_orders (he_user,he_train,he_date,he_active,he_price,he_snapshot)
+SELECT u.he_id,t.he_id,'2025-10-04',0,t.he_price,CONCAT(t.he_number,' · 历史演示订单') FROM he_users u JOIN he_trains t ON t.he_id=4 WHERE u.he_username='sample_rail_4' AND NOT EXISTS (SELECT 1 FROM he_orders o WHERE o.he_user=u.he_id AND o.he_date='2025-10-04');
+INSERT INTO he_orders (he_user,he_train,he_date,he_active,he_price,he_snapshot)
+SELECT u.he_id,t.he_id,'2025-10-05',0,t.he_price,CONCAT(t.he_number,' · 历史演示订单') FROM he_users u JOIN he_trains t ON t.he_id=5 WHERE u.he_username='sample_rail_5' AND NOT EXISTS (SELECT 1 FROM he_orders o WHERE o.he_user=u.he_id AND o.he_date='2025-10-05');
+INSERT INTO he_orders (he_user,he_train,he_date,he_active,he_price,he_snapshot)
+SELECT u.he_id,t.he_id,'2025-10-06',0,t.he_price,CONCAT(t.he_number,' · 历史演示订单') FROM he_users u JOIN he_trains t ON t.he_id=6 WHERE u.he_username='sample_rail_6' AND NOT EXISTS (SELECT 1 FROM he_orders o WHERE o.he_user=u.he_id AND o.he_date='2025-10-06');
+INSERT INTO he_orders (he_user,he_train,he_date,he_active,he_price,he_snapshot)
+SELECT u.he_id,t.he_id,'2025-10-07',0,t.he_price,CONCAT(t.he_number,' · 历史演示订单') FROM he_users u JOIN he_trains t ON t.he_id=7 WHERE u.he_username='sample_rail_7' AND NOT EXISTS (SELECT 1 FROM he_orders o WHERE o.he_user=u.he_id AND o.he_date='2025-10-07');
+INSERT INTO he_orders (he_user,he_train,he_date,he_active,he_price,he_snapshot)
+SELECT u.he_id,t.he_id,'2025-10-08',0,t.he_price,CONCAT(t.he_number,' · 历史演示订单') FROM he_users u JOIN he_trains t ON t.he_id=8 WHERE u.he_username='sample_rail_8' AND NOT EXISTS (SELECT 1 FROM he_orders o WHERE o.he_user=u.he_id AND o.he_date='2025-10-08');

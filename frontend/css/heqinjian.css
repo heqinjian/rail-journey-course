@@ -1,15 +1,570 @@
 /* 何秦剑 | 24001010418 | 2026-12-03 | Codex GPT-6 */
-:root{--yuan_ink:#17342d;--yuan_green:#175443;--yuan_muted:#577068;--yuan_pale:#edf3ec;--yuan_line:#dce6dd;--yuan_gold:#dda843;--yuan_paper:#f7f8f2}
-*{box-sizing:border-box}body{margin:0;color:var(--yuan_ink);background:var(--yuan_paper);font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}main{flex:1}h1,h2,h3,p{margin:0}h1{font-size:42px;line-height:1.15}h2{font-size:29px;line-height:1.25}p{color:var(--yuan_muted)}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button,a,input,summary,select,textarea{outline-offset:4px}button,summary{cursor:pointer}img{display:block;max-width:100%}
-.yuan_shell{width:min(1190px,calc(100% - 56px));margin-inline:auto}.yuan_header{background:#fff;border-bottom:1px solid var(--yuan_line);position:sticky;top:0;z-index:5}.yuan_header .yuan_shell{min-height:79px;display:flex;align-items:center;justify-content:space-between;gap:20px}.yuan_brand{display:flex;gap:10px;align-items:center;font-size:23px;font-weight:800;white-space:nowrap}.yuan_brand img{width:35px}.yuan_brand small{display:block;font-size:10px;letter-spacing:.16em;font-weight:700;color:var(--yuan_muted)}nav{display:flex;align-items:center;gap:29px;font-size:15px}.yuan_current{color:var(--yuan_green);font-weight:800;box-shadow:inset 0 -2px var(--yuan_green);padding:26px 0}.yuan_actions,.yuan_row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.yuan_button,.yuan_soft{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:8px;padding:10px 18px;font-weight:700;white-space:nowrap;transition:background .2s,transform .2s}.yuan_button{background:var(--yuan_green);color:white}.yuan_button:hover{background:#236e57;transform:translateY(-1px)}.yuan_soft{background:white;color:var(--yuan_green);border-color:var(--yuan_line)}.yuan_soft:hover{background:var(--yuan_pale)}.yuan_button:disabled,.yuan_soft:disabled{opacity:.45;cursor:default;transform:none}.yuan_gold{background:var(--yuan_gold);color:#213821}.yuan_gold:hover{background:#f0bb54}
-.yuan_hero{min-height:430px;background:#12382d url('/images/rail-valley.jpg') center 55%/cover;color:white;position:relative}.yuan_hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0b2d25d9,transparent 76%)}.yuan_hero .yuan_shell{position:relative;padding-top:77px}.yuan_intro{max-width:660px;animation:yuan_reveal .42s ease-out both}.yuan_intro h1{font-family:"Microsoft YaHei",sans-serif;font-size:62px;letter-spacing:.03em;margin:13px 0 17px}.yuan_intro p{color:#e0eee5;font-size:17px}.yuan_kicker{font-size:13px;font-weight:800;letter-spacing:.22em;color:#c9902d}.yuan_hero .yuan_kicker{color:#ffcf72}.yuan_dots{display:flex;gap:9px;margin-top:26px}.yuan_dots button{padding:0;border:1px solid white;width:10px;height:10px;border-radius:99px;background:transparent}.yuan_dots button[aria-pressed=true]{width:27px;background:#fff;transition:width .22s ease}
-@keyframes yuan_reveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-.yuan_booking{position:relative;margin-top:-83px;background:#fff;padding:22px 28px;border-radius:16px;box-shadow:0 14px 42px #193c2c14;border:1px solid var(--yuan_line)}.yuan_tabs{display:flex;gap:10px;margin-bottom:15px}.yuan_tabs button{border:0;border-radius:6px;padding:7px 15px;background:transparent;color:var(--yuan_muted);font-weight:700}.yuan_tabs button[aria-pressed=true]{background:var(--yuan_pale);color:var(--yuan_green)}.yuan_fields{display:flex;align-items:end;gap:11px;flex-wrap:wrap}.yuan_fields label{flex:1 1 120px}.yuan_fields .yuan_button{min-height:47px;min-width:115px}label{display:grid;gap:5px;font-size:14px;font-weight:700;color:var(--yuan_muted)}input,textarea,select{background:#fff;color:var(--yuan_ink);border:1px solid #bdcdc2;border-radius:8px;padding:10px 12px;width:100%;min-width:0}input[type=checkbox]{width:auto}.yuan_swap{font-size:21px;padding:5px 12px}.yuan_meta{font-size:13px;margin-top:12px}.yuan_meta label{display:inline-flex;align-items:center;margin-right:13px}.yuan_meta a{color:var(--yuan_green);text-decoration:underline}.yuan_meta button{border:0;background:transparent;color:var(--yuan_green);text-decoration:underline}
-.yuan_section{padding:34px 0}.yuan_heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px;gap:12px}.yuan_heading p{margin-top:5px}.yuan_cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.yuan_card,.yuan_panel{background:white;border:1px solid var(--yuan_line);border-radius:13px;padding:20px}.yuan_card{display:flex;gap:13px;align-items:center;transition:transform .22s ease,box-shadow .22s ease}.yuan_card:hover{transform:translateY(-4px);box-shadow:0 10px 20px #153d2715}.yuan_card img{width:43px;height:43px;flex:none}.yuan_card strong{display:block}.yuan_card small{color:var(--yuan_muted)}.yuan_routes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.yuan_routes .yuan_card{justify-content:space-between}.yuan_routes span{color:#97691e}
-.yuan_page{padding-block:43px 65px;animation:yuan_reveal .32s ease-out both}.yuan_page h1{margin-bottom:10px}.yuan_page>.yuan_panel{margin-top:22px}.yuan_stack{display:grid;gap:14px}.yuan_narrow{max-width:610px;margin-inline:auto}.yuan_form{display:grid;gap:16px}.yuan_form textarea{resize:vertical;min-height:125px}.yuan_status{min-height:1.55em;color:#9b382a;white-space:pre-wrap}.yuan_status:empty{display:none}.yuan_result{margin-top:14px;display:grid;gap:9px}.yuan_train{display:grid;grid-template-columns:.8fr 1fr 1fr .8fr auto;align-items:center;gap:12px;background:white;border:1px solid var(--yuan_line);border-radius:10px;padding:14px 17px}.yuan_train strong{display:block;font-size:20px}.yuan_train small{color:var(--yuan_muted)}.yuan_price{color:#88601c;font-weight:800}.yuan_note{background:var(--yuan_pale);padding:13px 15px;border-radius:8px}.yuan_timeline{display:flex;gap:0;flex-wrap:wrap;margin:16px 0}.yuan_timeline li{padding-right:25px;margin-right:20px;color:var(--yuan_green)}.yuan_accordion{padding:13px 0;border-bottom:1px solid var(--yuan_line)}.yuan_accordion p{margin:8px 0}.yuan_accordion summary{font-weight:700}.yuan_answer{white-space:pre-wrap}.yuan_footer{background:#11382d;color:#e7f2ea;padding:28px 0;margin-top:14px}.yuan_footer .yuan_shell{display:flex;justify-content:space-between;gap:16px;align-items:center}.yuan_footer p{color:#c5d8cc;font-size:13px}.yuan_top{position:fixed;right:20px;bottom:22px;z-index:4}.yuan_top[hidden],label[hidden]{display:none}
-.yuan_data{overflow:auto}.yuan_data table{width:100%;border-collapse:collapse;font-size:14px}.yuan_data th,.yuan_data td{text-align:left;vertical-align:middle;border-bottom:1px solid var(--yuan_line);padding:10px}.yuan_data td{overflow-wrap:anywhere}.yuan_data th{white-space:nowrap}.yuan_adminButtons{display:flex;gap:5px}.yuan_adminButtons button{padding:4px 8px}.yuan_chart{width:min(100%,660px);height:auto}.yuan_dialog{border:1px solid var(--yuan_line);border-radius:14px;color:var(--yuan_ink);padding:24px;width:500px;max-width:calc(100% - 30px);max-height:85vh}.yuan_dialog::backdrop{background:#122b23a0}.yuan_controls{margin-top:15px}.yuan_controls input{width:270px}
-@media(max-width:820px){.yuan_header .yuan_shell{flex-wrap:wrap;padding-block:10px}nav{gap:14px}.yuan_current{padding:5px 0}.yuan_cards,.yuan_routes{grid-template-columns:repeat(2,1fr)}.yuan_hero .yuan_shell{padding-top:57px}.yuan_intro h1{font-size:45px}.yuan_train{grid-template-columns:1fr 1fr 1fr}.yuan_shell{width:calc(100% - 28px)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.yuan_servicesTabs{padding-bottom:10px;border-bottom:1px solid var(--yuan_line);margin-bottom:10px}
-.yuan_tripTabs{margin-bottom:10px}
+/* 内页样式：与中国铁路12306官网保持同一视觉体系 */
+:root{
+  --he_blue:#3b99fc; --he_blue-dark:#2f8cef; --he_blue-pale:#eaf4ff;
+  --he_orange:#ff7f00; --he_orange-dark:#e86f00;
+  --he_ink:#333; --he_muted:#888; --he-line:#e1e1e1; --he-bg:#f5f5f5; --he_price:#f60;
+}
+.he_inner *{box-sizing:border-box}
+body.he_inner{margin:0;color:var(--he_ink);background:var(--he-bg);font:14px/1.6 "Microsoft YaHei",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.he_inner main{flex:1}
+.he_inner h1,.he_inner h2,.he_inner h3,.he_inner p{margin:0}
+.he_inner h1{font-size:26px;line-height:1.35;font-weight:700;color:#222}
+.he_inner h2{font-size:18px;line-height:1.4;font-weight:700;color:#333}
+.he_inner p{color:#666}
+.he_inner a{color:inherit;text-decoration:none}
+.he_inner button,.he_inner input,.he_inner textarea,.he_inner select{font:inherit}
+.he_inner button,.he_inner summary{cursor:pointer}
+.he_inner img{display:block;max-width:100%}
+.he_inner .he_shell{width:1190px;max-width:calc(100% - 40px);margin-inline:auto}
+
+/* ============ 页头（按 12306 官网实测：白区 80px + 蓝条 40px，容器 1190px） ============ */
+.he_inner .he_ofHead{background:#fff;position:relative;z-index:60}
+.he_inner .he_ofWrap{width:1190px;margin:0 auto}
+.he_inner .he_ofHeadCon{height:80px;display:flex;align-items:flex-start;position:relative}
+.he_inner .he_ofLogo{margin:15px 0 0;width:200px;height:50px;flex:0 0 200px}
+.he_inner .he_ofLogo a{display:block;width:200px;height:50px}
+.he_inner .he_ofLogo img{width:200px;height:50px}
+.he_inner .he_ofHeadCon>*{position:relative;z-index:1}
+.he_inner .he_ofHeadCon .he_ofHeadDecor{position:absolute;z-index:0;right:0;top:0;width:1000px;height:80px;background:url('/images/official/common/train.png') right 18px no-repeat;pointer-events:none}
+.he_inner .he_ofSearch{margin:29px 0 0 140px;display:flex;height:30px;flex:0 0 380px}
+.he_inner .he_ofSearch input{width:350px;height:30px;line-height:20px;padding:4px 10px;font-size:12px;color:#333;background:#fff;border:1px solid #dedede;border-radius:0;box-sizing:border-box}
+.he_inner .he_ofSearch input:focus{outline:none;border-color:#3b99fc;box-shadow:none}
+.he_inner .he_ofSearch button{width:30px;height:30px;padding:0;border:0;background:#3b99fc;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative}
+.he_inner .he_ofSearch button::before{content:"";width:9px;height:9px;border:2px solid #fff;border-radius:50%;box-sizing:border-box;display:block;position:absolute;left:8px;top:7px}
+.he_inner .he_ofSearch button::after{content:"";position:absolute;width:5px;height:2px;background:#fff;transform:rotate(45deg);left:15px;top:16px}
+.he_inner .he_ofIcoSearch{display:none}
+.he_inner .he_ofMenu{display:flex;align-items:center;margin:24px 0 0 auto;height:40px;padding:0 10px 0 0;font-size:12px;line-height:40px;color:#333;list-style:none}
+.he_inner .he_ofMenu>li{position:relative}
+.he_inner .he_ofMenu a{color:#333;font-size:12px;line-height:40px;display:inline-block;padding:0}
+.he_inner .he_ofMenu>li>a{margin-left:10px}
+.he_inner .he_ofMenu a:hover{color:#3b99fc}
+.he_inner .he_ofSep{color:#ddd;margin-left:10px;font-size:12px}
+.he_inner .he_ofSep+.he_ofSep{display:none}
+.he_inner .he_ofCaret{display:inline-block;width:0;height:0;margin-left:5px;vertical-align:middle;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #7a7a7a}
+.he_inner .he_ofSub{position:absolute;top:40px;left:0;min-width:110px;background:#fff;border:1px solid #e1e1e1;box-shadow:0 2px 6px rgba(0,0,0,.12);padding:6px 0;display:none;z-index:20}
+.he_inner .he_ofSub li{line-height:28px}
+.he_inner .he_ofSub a{margin:0;padding:0 14px;line-height:28px;display:block;white-space:nowrap}
+.he_inner .he_ofSub a:hover{background:#f1f7ff;color:#3b99fc}
+.he_inner .he_ofHasChild:hover .he_ofSub{display:block}
+.he_inner .he_ofLogin{margin-left:10px}
+.he_inner .he_ofLogin a{margin-left:8px}
+.he_inner .he_ofReg{color:#3b99fc!important}
+.he_inner .he_ofNavBox{background:#3b99fc;height:40px}
+.he_inner .he_ofNav{display:flex;height:40px;list-style:none;margin:0;padding:0;width:1190px}
+.he_inner .he_ofNavItem{position:relative;width:145px;height:40px;text-align:center}
+.he_inner .he_ofNavItem:last-child{width:170px}
+.he_inner .he_ofNavHd{display:block;height:40px;line-height:40px;color:#fff;font-size:14px;white-space:nowrap}
+.he_inner .he_ofNavItem:hover .he_ofNavHd,.he_inner .he_ofNavItem.is-current .he_ofNavHd{color:#fff}
+.he_inner .he_ofNavHd .he_ofCaret{border-top-color:#fff;border-top-width:4px;opacity:.85}
+.he_inner .he_ofNavBd{position:absolute;top:40px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #e1e1e1;border-top:0;box-shadow:0 3px 8px rgba(0,0,0,.12);padding:10px 0;display:none;min-width:145px;z-index:30}
+.he_inner .he_ofNavItem:hover .he_ofNavBd{display:block}
+.he_inner .he_ofNavBd a{display:block;line-height:30px;padding:0 20px;font-size:13px;color:#333;white-space:nowrap}
+.he_inner .he_ofNavBd a:hover{background:#f1f7ff;color:#3b99fc}
+
+/* ============ 按钮 ============ */
+.he_inner .he_button,.he_inner .he_soft{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:2px;padding:8px 18px;font-size:14px;font-weight:400;white-space:nowrap;transition:background .15s}
+.he_inner .he_button{background:var(--he_blue);color:#fff}
+.he_inner .he_button:hover{background:var(--he_blue-dark)}
+.he_inner .he_soft{background:#fff;color:var(--he_blue);border-color:#9fcdfd}
+.he_inner .he_soft:hover{background:var(--he_blue-pale)}
+.he_inner .he_button:disabled,.he_inner .he_soft:disabled{opacity:.5;cursor:default}
+.he_inner .he_gold{background:#ff9900;color:#fff}
+.he_inner .he_gold:hover{background:#e88a00}
+
+/* ============ 表单 ============ */
+.he_inner .he_row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.he_inner label{display:grid;gap:5px;font-size:13px;color:#666}
+.he_inner input,.he_inner textarea,.he_inner select{background:#fff;color:#333;border:1px solid #ccc;border-radius:2px;padding:7px 9px;width:100%;min-width:0;height:34px}
+.he_inner input:focus,.he_inner textarea:focus,.he_inner select:focus{outline:none;border-color:var(--he_blue);box-shadow:0 0 0 2px rgba(59,153,252,.15)}
+.he_inner input[type=checkbox],.he_inner input[type=radio]{width:auto;height:auto}
+.he_inner textarea{height:auto;min-height:96px}
+.he_inner .he_fields{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.he_inner .he_fields label{flex:1 1 130px}
+.he_inner .he_fields .he_button{height:34px;min-width:110px}
+.he_inner .he_meta{font-size:13px;margin-top:12px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.he_inner .he_meta a{color:var(--he_blue);text-decoration:underline}
+.he_inner .he_meta button{border:0;background:transparent;color:var(--he_blue);text-decoration:underline}
+.he_inner .he_meta label{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.he_inner .he_tripChoice label,.he_inner .he_inlineCheck{display:inline-flex;align-items:center;gap:6px;font-size:14px}
+.he_inner .he_swap{font-size:16px;padding:6px 10px}
+
+/* ============ 页体 ============ */
+.he_inner .he_page{padding:20px 0 55px}
+.he_inner .he_page h1{font-size:22px;padding-bottom:12px;border-bottom:2px solid var(--he_blue);display:inline-block;margin-bottom:6px}
+.he_inner .he_page>p{color:#888;font-size:13px;margin-bottom:16px}
+.he_inner .he_page>.he_panel{margin-top:16px}
+.he_inner .he_narrow{max-width:640px;margin-inline:auto}
+.he_inner .he_panel{background:#fff;border:1px solid var(--he-line);border-radius:2px;padding:18px}
+.he_inner .he_stack{display:grid;gap:14px}
+.he_inner .he_form{display:grid;gap:14px;max-width:640px}
+.he_inner .he_status{min-height:1.4em;color:#e4393c;font-size:13px;white-space:pre-wrap}
+.he_inner .he_status:empty{display:none}
+.he_inner .he_note{background:#f7fbff;border:1px solid #dbeafd;color:#5b7fa6;padding:9px 12px;font-size:13px;border-radius:2px}
+
+/* ============ 车票查询 ============ */
+.he_inner .he_tabs{display:flex;gap:0;margin-bottom:14px;border-bottom:1px solid var(--he-line)}
+.he_inner .he_tabs button{border:0;background:transparent;color:#555;padding:8px 20px;font-size:14px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.he_inner .he_tabs button[aria-pressed=true]{color:var(--he_blue);border-bottom-color:var(--he_blue);font-weight:700}
+.he_inner .he_servicesTabs{margin-bottom:12px}
+.he_inner .he_tripTabs{margin-bottom:12px}
+.he_inner .he_dayStrip{display:flex;gap:8px;overflow:auto;padding:2px 0 10px;border-bottom:1px dashed var(--he-line);margin-bottom:12px}
+.he_inner .he_dayStrip a{white-space:nowrap;border:1px solid var(--he-line);padding:5px 12px;color:#555;font-size:13px;border-radius:2px}
+.he_inner .he_dayStrip a[aria-current]{background:var(--he_blue);border-color:var(--he_blue);color:#fff}
+.he_inner .he_resultTools{display:grid;gap:12px;margin-top:12px}
+.he_inner #he_resultFilter{align-items:end}
+.he_inner .he_resultGroup{margin-top:16px}
+.he_inner .he_heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:10px;gap:12px}
+.he_inner .he_heading p{font-size:12px;color:#999}
+.he_inner .he_controls{margin-top:12px}
+.he_inner .he_controls input{width:240px}
+
+/* 车次结果表：仿官网列表 */
+.he_inner .he_resultTable{overflow:auto;border:1px solid var(--he-line);background:#fff}
+.he_inner .he_resultTable table{width:100%;border-collapse:collapse;font-size:13px}
+.he_inner .he_resultTable th,.he_inner .he_resultTable td{text-align:left;padding:11px 12px;border-bottom:1px solid #eee;vertical-align:middle}
+.he_inner .he_resultTable thead th{background:#f2f7fc;color:#666;font-weight:400;white-space:nowrap}
+.he_inner .he_resultTable tbody tr:hover{background:#f7fbff}
+.he_inner .he_resultTable tbody th{color:var(--he_blue);font-size:16px;font-weight:700;letter-spacing:.5px}
+.he_inner .he_resultTable td strong{display:block;font-size:17px;color:#222;line-height:1.2}
+.he_inner .he_resultTable td small{display:block;color:#999;font-size:12px;margin-top:2px}
+.he_inner .he_resultTable td:last-child{white-space:nowrap}
+.he_inner .he_price{color:var(--he_price);font-weight:700}
+
+/* 车次详情 */
+.he_inner .he_train{display:grid;grid-template-columns:.9fr 1fr 1fr .8fr auto;align-items:center;gap:12px;background:#f7fbff;border:1px solid #dbeafd;padding:14px 16px}
+.he_inner .he_train strong{display:block;font-size:20px;color:#222}
+.he_inner .he_train small{color:#999;font-size:12px}
+.he_inner .he_timeline{display:flex;gap:0;flex-wrap:wrap;margin:12px 0;padding:0;list-style:none}
+.he_inner .he_timeline li{padding-right:22px;margin-right:18px;color:#555;font-size:13px;position:relative}
+.he_inner .he_timeline li::after{content:'→';position:absolute;right:3px;color:#bbb}
+.he_inner .he_timeline li:last-child::after{content:''}
+.he_inner .he_accordion{padding:10px 0;border-bottom:1px solid var(--he-line)}
+.he_inner .he_accordion p{margin:6px 0;color:#666}
+.he_inner .he_accordion summary{font-weight:700;color:#333}
+.he_inner .he_answer{white-space:pre-wrap;color:#444}
+
+/* ============ 账号页 ============ */
+.he_inner .he_authForm{padding:24px 26px}
+.he_inner .he_authForm h2{font-size:16px;padding-bottom:10px;border-bottom:1px solid #eee;margin-bottom:4px}
+.he_inner .he_authForm small{color:#999;font-size:12px;margin-top:-8px}
+.he_inner .he_authForm .he_button{height:38px;font-size:15px;width:100%}
+.he_inner .he_passwordField{display:flex;gap:8px}
+.he_inner .he_passwordField button{padding-inline:10px}
+.he_inner .he_loginLayout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:20px;align-items:stretch;margin-top:18px}
+.he_inner .he_loginArt{position:relative;overflow:hidden;min-height:320px;background:#0b3a6b}
+.he_inner .he_loginArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.he_inner .he_loginArt p{position:absolute;inset:auto 0 0;background:rgba(9,40,74,.82);color:#fff;padding:14px 18px;font-size:13px}
+.he_inner .he_registerLayout{display:grid;grid-template-columns:minmax(340px,660px) minmax(220px,1fr);gap:20px;align-items:start;margin-top:18px}
+.he_inner .he_authHelp{background:#fff;border:1px solid var(--he-line);padding:18px}
+.he_inner .he_authHelp p{margin-top:8px;font-size:13px}
+
+/* ============ 订单 ============ */
+.he_inner .he_orderLayout{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;margin-top:18px;align-items:start}
+.he_inner .he_orderNav{display:grid;gap:2px;background:#fff;border:1px solid var(--he-line);padding:10px}
+.he_inner .he_orderNav strong{font-size:14px;padding:6px 8px;color:#333;border-bottom:1px solid #eee;margin-bottom:4px}
+.he_inner .he_orderNav a{border-radius:2px;padding:6px 8px;font-size:13px;color:#555}
+.he_inner .he_orderNav a[aria-current]{background:var(--he_blue-pale);color:var(--he_blue);font-weight:700}
+.he_inner .he_orderTabs{margin:0}
+
+/* ============ 表格 / 后台 ============ */
+.he_inner .he_data{overflow:auto;background:#fff}
+.he_inner .he_data table{width:100%;border-collapse:collapse;font-size:13px}
+.he_inner .he_data th,.he_inner .he_data td{text-align:left;vertical-align:middle;border-bottom:1px solid #eee;padding:9px 10px}
+.he_inner .he_data td{overflow-wrap:anywhere}
+.he_inner .he_data th{white-space:nowrap;background:#f7f9fc;color:#666;font-weight:400}
+.he_inner .he_adminButtons{display:flex;gap:5px}
+.he_inner .he_adminButtons button{padding:3px 8px;font-size:12px}
+.he_inner .he_chart{width:min(100%,660px);height:auto}
+.he_inner .he_dialog{border:1px solid var(--he-line);border-radius:4px;color:#333;padding:20px;width:520px;max-width:calc(100% - 30px);max-height:85vh}
+.he_inner .he_dialog::backdrop{background:rgba(0,0,0,.45)}
+
+/* ============ 页脚 ============ */
+.he_inner .he_footer{background:#3c3c3c;color:#bbb;padding:22px 0;font-size:12px;margin-top:20px}
+.he_inner .he_footer .he_shell{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.he_inner .he_footer strong{color:#eee;font-size:14px;display:block;margin-bottom:4px}
+.he_inner .he_footer p{color:#aaa;font-size:12px}
+.he_inner .he_footer nav{gap:10px}
+.he_inner .he_footer nav a{color:#bbb;padding:0;height:auto;line-height:1.6}
+.he_inner .he_footer nav a:hover{color:#fff}
+.he_inner .he_top{position:fixed;right:20px;bottom:22px;z-index:40;background:#fff}
+.he_inner .he_top[hidden],.he_inner label[hidden]{display:none}
+
+/* 首页遗留组件（保留兼容） */
+.he_inner .he_cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.he_inner .he_card{background:#fff;border:1px solid var(--he-line);padding:14px;display:flex;gap:12px;align-items:center}
+.he_inner .he_card:hover{box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.he_inner .he_card img{width:38px}
+.he_inner .he_section{padding:24px 0}
+
+@media(max-width:960px){
+.he_inner .he_header .he_shell{flex-wrap:wrap;height:auto;padding:8px 0}
+.he_inner nav a{height:40px;line-height:40px;padding:0 8px}
+.he_inner .he_loginLayout,.he_inner .he_registerLayout,.he_inner .he_orderLayout{grid-template-columns:1fr}
+.he_inner .he_train{grid-template-columns:1fr 1fr}
+.he_inner .he_shell{width:calc(100% - 24px)}
+}
+@media(prefers-reduced-motion:reduce){.he_inner *, .he_inner *::before, .he_inner *::after{animation:none!important;transition:none!important}}
+
+/* ================= 2026-12 官方内页视觉体系 ================= */
+.he_inner{background:#f5f5f5}
+.he_inner .he_topbar{background:#f8f8f8;border-bottom:1px solid #ececec;color:#999;font-size:12px;line-height:34px}
+.he_inner .he_topbar .he_shell{display:flex;justify-content:space-between;align-items:center;height:34px}
+.he_inner .he_topbar a,.he_inner .he_topbar button{color:#999;font-size:12px;border:0;background:none;padding:0 7px}
+.he_inner .he_topbar a:hover,.he_inner .he_topbar button:hover{color:#3b99fc}
+.he_inner .he_topbar .he_topbarRight{display:flex;align-items:center}
+.he_inner .he_header{background:#fff;position:static;box-shadow:none;border-bottom:0;padding:0}
+.he_inner .he_header .he_shell{height:86px;display:flex;align-items:center;gap:26px;justify-content:flex-start}
+.he_inner .he_brand img{height:50px;width:auto}
+.he_inner .he_brandText{display:flex;flex-direction:column;line-height:1.2;border-left:1px solid #e5e5e5;padding-left:14px;color:#3b99fc;font-size:13px}
+.he_inner .he_brandText strong{font-size:16px;color:#333;letter-spacing:1px}
+.he_inner .he_headSearch{margin-left:auto;display:flex;height:34px;width:340px;border:1px solid #d7d7d7;background:#fff}
+.he_inner .he_headSearch input{flex:1;border:0;height:32px;border-radius:0;padding:0 10px;font-size:13px}
+.he_inner .he_headSearch input:focus{box-shadow:none;border:0}
+.he_inner .he_headSearch button{border:0;background:#3b99fc;color:#fff;width:60px;font-size:13px;height:32px}
+.he_inner .he_headActions{display:flex;align-items:center;gap:14px;font-size:14px;white-space:nowrap}
+.he_inner .he_headActions a{color:#3b99fc}
+.he_inner .he_headUser{position:relative;color:#333}
+.he_inner .he_headUser>a{color:#333;padding:6px 0}
+.he_inner .he_headUser .he_dropdown{top:32px;right:0;left:auto;min-width:170px}
+
+/* 主导航：官网蓝色通栏 */
+.he_inner .he_nav{background:#3b99fc;position:relative;z-index:40}
+.he_inner .he_nav .he_shell{display:flex;align-items:stretch;height:44px;gap:0}
+.he_inner .he_navItem{position:relative;display:flex;align-items:center}
+.he_inner .he_navItem>a{display:flex;align-items:center;height:44px;padding:0 24px;color:#fff;font-size:15px;letter-spacing:.5px}
+.he_inner .he_navItem>a:hover,.he_inner .he_navItem.is-current>a{background:#2f8cef;color:#fff;font-weight:700}
+.he_inner .he_navItem>a .he_caret{font-size:10px;margin-left:7px;opacity:.85;transition:transform .15s}
+.he_inner .he_navItem.open>a .he_caret{transform:rotate(180deg)}
+.he_inner .he_dropdown{display:none;position:absolute;left:0;top:44px;background:#fff;min-width:148px;border:1px solid #e6e6e6;box-shadow:0 6px 18px rgba(0,0,0,.12);padding:6px 0;z-index:60}
+.he_inner .he_navItem:hover .he_dropdown,.he_inner .he_navItem.open .he_dropdown,.he_inner .he_headUser:hover .he_dropdown,.he_inner .he_headUser.open .he_dropdown{display:block}
+.he_inner .he_dropdown a{display:block;padding:7px 18px;font-size:13px;color:#333;line-height:1.5;white-space:nowrap}
+.he_inner .he_dropdown a:hover{background:#eaf4ff;color:#3b99fc}
+.he_inner .he_dropdownTitle{padding:4px 18px 6px;color:#999;font-size:12px;border-bottom:1px solid #f1f1f1;margin-bottom:4px}
+
+/* 面包屑与页头 */
+.he_inner .he_crumb{font-size:12px;color:#999;padding:14px 0 9px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.he_inner .he_crumb a{color:#666}
+.he_inner .he_crumb a:hover{color:#3b99fc}
+.he_inner .he_crumb span{color:#c2c2c2}
+.he_inner .he_pageHead{background:#fff;border-top:2px solid #3b99fc;padding:18px 20px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.he_inner .he_pageHead h1{font-size:20px;font-weight:700;color:#333;border:0;padding:0;margin:0}
+.he_inner .he_pageHead h1:after{content:'';display:inline-block;width:34px;height:2px;background:#3b99fc;vertical-align:middle;margin-left:12px}
+.he_inner .he_pageSub{font-size:12px;color:#999}
+.he_inner .he_page{padding:0 0 40px}
+.he_inner .he_page>p{display:none}
+
+/* 官方卡片/表单 */
+.he_inner .he_cardBlock{background:#fff;border:1px solid #e6e6e6;padding:18px 20px;margin-bottom:14px}
+.he_inner .he_cardBlock h2{border:0;font-size:16px;margin-bottom:12px;padding-left:10px;border-left:3px solid #3b99fc;line-height:1.4}
+.he_inner .he_cardBlock h2:after{display:none}
+.he_inner .he_bookingCard{background:#fff;border:1px solid #e6e6e6;border-top:3px solid #3b99fc;padding:18px;margin-bottom:14px}
+.he_inner .he_bookingForm .he_fields{align-items:flex-end;background:#fafafa;border:1px solid #eee;padding:14px}
+.he_inner .he_bookingForm label{font-size:14px;color:#666}
+.he_inner .he_bookingForm input{height:38px;border-color:#d9d9d9}
+.he_inner .he_bookingForm .he_button{height:38px;min-width:132px;font-size:16px}
+.he_inner .he_bookingForm .he_gold{background:#ff9c00}
+.he_inner .he_bookingForm .he_gold:hover{background:#ef8f00}
+.he_inner .he_fieldHint{color:#aaa;font-size:12px;margin-top:5px}
+.he_inner .he_inlineNote{color:#ff9c00;font-size:12px}
+.he_inner .he_filterBar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;background:#fafafa;border:1px solid #eee;border-bottom:0;font-size:13px}
+.he_inner .he_serviceCard i{display:flex;align-items:center;justify-content:center;width:46px;height:46px;margin:0 auto 9px;border-radius:50%;background:#eaf4ff;font-style:normal;font-size:18px;color:#3b99fc;font-weight:700}
+.he_inner .he_filterBar label{font-size:13px;color:#555;gap:5px;display:inline-flex;align-items:center}
+.he_inner .he_filterBar label input[type=checkbox]{width:14px;height:14px;min-width:14px}
+.he_inner .he_filterBar select,.he_inner .he_filterBar input{height:30px;width:auto;min-width:90px;padding:3px 7px}
+.he_inner .he_filterBar .he_button,.he_inner .he_filterBar .he_soft{height:30px;padding:4px 14px}
+
+/* 官方购票筛选 */
+.he_inner .he_officialFilter{background:#fff;border:1px solid #dfe7f2;border-top:0;font-size:13px}
+.he_inner .he_filterLine{display:flex;align-items:center;min-height:36px;border-bottom:1px dotted #e6e6e6;padding:5px 14px;gap:10px}
+.he_inner .he_filterLine>label{flex:0 0 72px;color:#666;text-align:right}
+.he_inner .he_filterLine select{height:28px;width:auto;min-width:128px;flex:0 0 128px;border:1px solid #ccd9ea;background:#fff;color:#333;padding:0 6px}
+.he_inner .he_chipGroup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.he_inner .he_chipGroup button{border:1px solid transparent;background:transparent;color:#3b99fc;height:24px;padding:0 9px;cursor:pointer;font-size:12px}
+.he_inner .he_chipGroup button.on{background:#3b99fc;color:#fff;border-color:#3b99fc}
+.he_inner .he_chipGroup button:hover{background:#eaf4ff}
+.he_inner .he_chipGroup button.on:hover{background:#2f8ef7}
+.he_inner .he_filterActions{display:flex;align-items:center;gap:14px;padding:6px 14px;background:#fbfdff}
+.he_inner .he_filterCheck{display:inline-flex;align-items:center;gap:5px;color:#666;font-size:12px}
+.he_inner .he_filterCheck input{width:14px;height:14px;margin:0}
+.he_inner .he_filterActions .he_button,.he_inner .he_filterActions .he_soft{height:30px;padding:4px 18px}
+.he_inner .he_filterTip{font-size:11px;color:#aaa;margin-left:auto}
+
+/* 日期条 */
+.he_inner .he_dateBar{display:flex;gap:0;overflow:auto;background:#fff;border:1px solid #e6e6e6;border-bottom:0;padding:0}
+.he_inner .he_dateBar a{min-width:78px;text-align:center;padding:10px 4px;border-right:1px solid #eee;color:#333;font-size:12px;line-height:1.5}
+.he_inner .he_dateBar a small{display:block;color:#999;font-size:11px}
+.he_inner .he_dateBar a:hover{background:#f5faff;color:#3b99fc}
+.he_inner .he_dateBar a[aria-current]{background:#3b99fc;color:#fff}
+.he_inner .he_dateBar a[aria-current] small{color:#eaf4ff}
+
+/* 官方车次表 */
+.he_inner .he_ticketTable{width:100%;border-collapse:collapse;background:#fff;font-size:13px;border:1px solid #e6e6e6}
+.he_inner .he_ticketTable thead th{background:#f0f6fd;color:#666;font-weight:400;padding:10px 8px;text-align:center;border-bottom:1px solid #dbeafd;white-space:nowrap}
+.he_inner .he_ticketTable tbody tr{border-bottom:1px solid #f0f0f0}
+.he_inner .he_ticketTable tbody tr:nth-child(even){background:#fcfdff}
+.he_inner .he_ticketTable tbody tr:hover{background:#f5faff}
+.he_inner .he_ticketTable td{padding:12px 8px;text-align:center;vertical-align:middle;color:#666}
+.he_inner .he_ticketTable td.he_trainNo{font-size:17px;color:#3b99fc;font-weight:700;letter-spacing:.5px}
+.he_inner .he_ticketTable td.he_stationCell b{display:block;font-size:18px;color:#333;line-height:1.25;font-weight:700}
+.he_inner .he_ticketTable td.he_stationCell span{display:block;color:#999;font-size:12px;max-width:130px;margin:0 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.he_inner .he_ticketTable td.he_durationCell{font-size:12px;color:#999}
+.he_inner .he_ticketTable .he_seatPrice{font-size:16px;color:#f60;font-weight:700;line-height:1.35}
+.he_inner .he_ticketTable .he_seatPrice small{display:block;font-size:11px;color:#999;font-weight:400}
+.he_inner .he_ticketTable .he_trainArrow{color:#c6d7ea;font-size:16px}
+.he_inner .he_bookBtn{display:inline-block;background:#ff9c00;color:#fff;padding:5px 16px;border-radius:2px;font-size:13px}
+.he_inner .he_bookBtn:hover{background:#ef8f00;color:#fff}
+.he_inner .he_tableScroll{overflow-x:auto;border:1px solid #e6e6e6;background:#fff}
+.he_inner .he_officialTable{min-width:1080px;border:0}
+.he_inner .he_officialTable thead th{padding:9px 4px;font-size:12px;line-height:1.35;background:#eef6ff;color:#555}
+.he_inner .he_officialTable td{padding:9px 4px;white-space:nowrap}
+.he_inner .he_officialTable td.he_trainNo{width:72px;font-size:15px}
+.he_inner .he_officialTable td.he_trainNo small{display:block;font-size:10px;color:#999;font-weight:400;letter-spacing:0}
+.he_inner .he_officialTable td.he_stationBoth b,.he_inner .he_officialTable td.he_timeBoth b{display:block;font-size:14px;color:#333;font-weight:700;line-height:1.55}
+.he_inner .he_officialTable td.he_stationBoth i,.he_inner .he_officialTable td.he_timeBoth i{display:block;font-style:normal;font-size:14px;color:#555;line-height:1.55}
+.he_inner .he_officialTable td.he_stationBoth{width:86px}
+.he_inner .he_officialTable td.he_timeBoth{width:68px}
+.he_inner .he_officialTable td.he_durationCell{width:56px;color:#999;font-size:11px}
+.he_inner .he_officialTable td.he_seatPrice{width:52px;font-size:12px;line-height:1.4;background:#fffdf7}
+.he_inner .he_officialTable td.he_seatEmpty{width:52px;color:#ccc;background:#fcfcfc}
+.he_inner .he_officialTable td.he_noteCell{width:92px}
+.he_inner .he_officialTable td.he_noteCell small{display:block;color:#bbb;font-size:9px;margin-top:3px}
+.he_inner .he_officialTable td.he_seatPrice b{color:#f60;font-weight:700;font-size:12px}
+.he_inner .he_officialTable td.he_seatPrice small{font-size:10px;color:#999;font-weight:400}
+.he_inner .he_ticketTable .he_noSeat{color:#999;font-size:12px}
+.he_inner .he_resultMsg{padding:26px 14px;text-align:center;color:#999;background:#fff;border:1px solid #e6e6e6;font-size:13px}
+.he_inner .he_timeTag{display:inline-block;background:#eaf4ff;color:#3b99fc;font-size:11px;padding:0 5px;border-radius:2px;margin-left:5px}
+
+/* 车票预订页 */
+.he_inner .he_bookRoute{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:8px 14px 18px;border-bottom:1px dashed #e6e6e6;text-align:center}
+.he_inner .he_bookRoute .he_bigTime{font-size:30px;color:#333;font-weight:700;line-height:1.2}
+.he_inner .he_bookRoute .he_bigStation{font-size:15px;color:#666;margin-top:4px}
+.he_inner .he_bookRoute .he_routeMid{color:#999;font-size:13px;text-align:center}
+.he_inner .he_bookRoute .he_routeMid b{display:block;font-size:17px;color:#3b99fc;margin:4px 0}
+.he_inner .he_seatGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.he_inner .he_seatBox{border:1px solid #dbeafd;background:#fbfdff;padding:14px;text-align:center;position:relative;cursor:pointer}
+.he_inner .he_seatBox input{position:absolute;opacity:0}
+.he_inner .he_seatBox strong{display:block;font-size:16px;color:#333;margin-bottom:4px}
+.he_inner .he_seatBox .he_price{font-size:22px;color:#f60;font-weight:700}
+.he_inner .he_seatBox small{color:#999;font-size:12px}
+.he_inner .he_seatBox:has(input:checked){border-color:#3b99fc;background:#eaf4ff;box-shadow:0 0 0 1px #3b99fc inset}
+.he_inner .he_seatBox input:checked~strong{color:#3b99fc}
+.he_inner .he_seatGrid5{grid-template-columns:repeat(5,1fr)}
+.he_inner .he_seatBox.is-sold{background:#fafafa;border-color:#eee;opacity:.58;cursor:not-allowed}
+.he_inner .he_insurance{margin-top:12px;padding:10px 14px;background:#fbfdff;border:1px dashed #dbeafd;font-size:13px;color:#555}
+.he_inner .he_insurance label{display:flex;align-items:center;justify-content:center;gap:6px}
+.he_inner .he_insurance p{font-size:12px;color:#999;margin:3px 0 0;text-align:center}
+.he_inner .he_orderSummary{display:flex;align-items:baseline;gap:10px;justify-content:flex-end;margin-top:12px;padding:12px 16px;background:#fffdf7;border:1px solid #ffe2b8;font-size:13px;color:#666}
+.he_inner .he_orderSummary strong{font-size:26px;color:#f60}
+.he_inner .he_orderSummary small{color:#999;font-size:11px}
+.he_inner .he_insuranceHero{display:grid;grid-template-columns:1.05fr .95fr;background:#eaf4ff;border:1px solid #dbeafd;margin-bottom:16px;overflow:hidden}
+.he_inner .he_insuranceHero img{display:block;width:100%;height:100%;min-height:180px;object-fit:cover}
+.he_inner .he_insuranceHero div{padding:24px 22px}
+.he_inner .he_insuranceHero h2{font-size:22px;color:#1f5fa8;margin-bottom:8px}
+.he_inner .he_insuranceHero p{color:#5b7fa6;font-size:13px;line-height:1.7;margin-bottom:14px}
+.he_inner .he_steps{display:flex;gap:0;margin-bottom:14px;background:#fff;border:1px solid #e6e6e6;padding:10px 16px}
+.he_inner .he_steps span{font-size:12px;color:#999;position:relative;padding-right:42px}
+.he_inner .he_steps span:after{content:'→';position:absolute;right:16px;color:#ccc}
+.he_inner .he_steps span:last-child:after{display:none}
+.he_inner .he_steps span.on{color:#3b99fc;font-weight:700}
+
+/* 用户中心骨架 */
+.he_inner .he_userLayout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;align-items:start;margin-top:0}
+.he_inner .he_sideNav{background:#fff;border:1px solid #e6e6e6;padding:0 0 8px;min-height:420px}
+.he_inner .he_sideNav h3{font-size:15px;color:#333;background:#f0f6fd;padding:12px 16px;margin:0;border-bottom:1px solid #dbeafd}
+.he_inner .he_sideNav h4{font-size:13px;color:#999;font-weight:400;padding:10px 16px 4px;margin:0}
+.he_inner .he_sideNav a{display:block;padding:8px 16px;color:#555;font-size:13px;border-left:3px solid transparent}
+.he_inner .he_sideNav a:hover{color:#3b99fc;background:#f7fbff}
+.he_inner .he_sideNav a[aria-current]{color:#3b99fc;font-weight:700;background:#f5faff;border-left-color:#3b99fc}
+.he_inner .he_sideNav .he_sideTip{padding:10px 16px 0;font-size:12px;color:#bbb;line-height:1.7}
+.he_inner .he_userCard{display:flex;align-items:center;gap:14px;padding:18px 20px;background:#fff;border:1px solid #e6e6e6}
+.he_inner .he_avatar{width:58px;height:58px;border-radius:50%;background:#eaf4ff;color:#3b99fc;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700}
+.he_inner .he_userCardInfo strong{font-size:18px;color:#333;display:block}
+.he_inner .he_userCardInfo span{font-size:12px;color:#999}
+.he_inner .he_userCardInfo .he_level{display:inline-block;background:#fff4e6;color:#ff9c00;padding:1px 7px;font-size:11px;margin-left:8px}
+.he_inner .he_stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border:1px solid #e6e6e6;border-top:0}
+.he_inner .he_stat{text-align:center;padding:14px 8px;border-right:1px solid #eee}
+.he_inner .he_stat:last-child{border-right:0}
+.he_inner .he_stat strong{display:block;font-size:20px;color:#3b99fc;line-height:1.3}
+.he_inner .he_stat span{font-size:12px;color:#999}
+.he_inner .he_quickGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:0;background:#fff;border:1px solid #e6e6e6}
+.he_inner .he_quickGrid a{text-align:center;padding:18px 6px;border-right:1px solid #f0f0f0;color:#555;font-size:13px}
+.he_inner .he_quickGrid a:last-child{border-right:0}
+.he_inner .he_quickGrid a:hover{background:#f5faff;color:#3b99fc}
+.he_inner .he_quickGrid i{display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin:0 auto 6px;border-radius:50%;background:#eaf4ff;color:#3b99fc;font-style:normal;font-size:15px;font-weight:700}
+
+/* 常用查询 */
+.he_inner .he_queryTabs{display:flex;flex-wrap:wrap;gap:0;background:#fff;border:1px solid #e6e6e6;border-bottom:0}
+.he_inner .he_queryTabs a{padding:11px 20px;color:#555;font-size:13px;border-bottom:2px solid transparent;border-right:1px solid #f1f1f1}
+.he_inner .he_queryTabs a:hover{color:#3b99fc;background:#f8fcff}
+.he_inner .he_queryTabs a[aria-current]{color:#3b99fc;font-weight:700;border-bottom-color:#3b99fc;background:#f5faff}
+.he_inner .he_queryForm{background:#fff;border:1px solid #e6e6e6;padding:20px}
+.he_inner .he_queryResult{margin-top:0}
+.he_inner .he_resultCard{background:#fff;border:1px solid #e6e6e6;padding:18px;margin-top:12px}
+.he_inner .he_resultCard h2{font-size:15px;margin-bottom:12px}
+.he_inner .he_infoList{margin:0;padding:0;list-style:none}
+.he_inner .he_infoList li{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px dashed #eee;font-size:13px;color:#666}
+.he_inner .he_infoList li strong{color:#333;font-weight:400}
+.he_inner .he_kvTable{width:100%;border-collapse:collapse}
+.he_inner .he_kvTable td{padding:8px 10px;border:1px solid #eee;font-size:13px;color:#666}
+.he_inner .he_kvTable td:first-child{background:#fafafa;color:#999;width:130px}
+.he_inner .he_bigResult{font-size:16px;color:#333;padding:12px 0}
+.he_inner .he_bigResult b{color:#f60;font-size:22px;margin:0 4px}
+.he_inner .he_seatTag{display:inline-block;border:1px solid #dbeafd;background:#f7fbff;color:#3b99fc;padding:2px 10px;margin:4px 6px 0 0;font-size:12px}
+
+/* 服务/信息文章 */
+.he_inner .he_article{background:#fff;border:1px solid #e6e6e6;padding:26px 32px;line-height:1.9;font-size:14px;color:#444}
+.he_inner .he_article h2{font-size:16px;color:#333;margin:22px 0 8px;border-left:3px solid #3b99fc;padding-left:9px;line-height:1.4}
+.he_inner .he_article h2:first-of-type{margin-top:6px}
+.he_inner .he_article p{margin:8px 0;color:#555;font-size:14px}
+.he_inner .he_article ul,.he_inner .he_article ol{margin:8px 0 8px 22px;padding:0;color:#555}
+.he_inner .he_article li{margin:4px 0}
+.he_inner .he_article .he_articleMeta{color:#999;font-size:12px;border-bottom:1px solid #eee;padding-bottom:14px;margin-bottom:16px}
+.he_inner .he_infoLayout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;align-items:start}
+.he_inner .he_infoSide{background:#fff;border:1px solid #e6e6e6;padding:0 0 8px}
+.he_inner .he_infoSide h3{font-size:15px;background:#f0f6fd;border-bottom:1px solid #dbeafd;padding:12px 16px;margin:0;color:#333}
+.he_inner .he_infoSide a{display:block;padding:8px 16px;font-size:13px;color:#555;border-left:3px solid transparent}
+.he_inner .he_infoSide a:hover,.he_inner .he_infoSide a[aria-current]{color:#3b99fc;background:#f5faff;border-left-color:#3b99fc}
+.he_inner .he_infoSide h4{font-size:12px;color:#999;font-weight:400;padding:10px 16px 3px;margin:0}
+
+/* 服务卡片 */
+.he_inner .he_serviceGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.he_inner .he_serviceCard{background:#fff;border:1px solid #e6e6e6;padding:20px 16px;text-align:center;color:#555}
+.he_inner .he_serviceCard:hover{border-color:#9fcdfd;box-shadow:0 3px 10px rgba(59,153,252,.12);color:#3b99fc}
+.he_inner .he_serviceCard i{display:block;font-style:normal;font-size:30px;color:#3b99fc;margin-bottom:8px}
+.he_inner .he_serviceCard strong{display:block;font-size:15px;color:#333;margin-bottom:4px}
+.he_inner .he_serviceCard small{font-size:12px;color:#999;line-height:1.6}
+.he_inner .he_noticeList{margin:0;padding:0;list-style:none}
+.he_inner .he_noticeList li{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px dashed #eee;font-size:13px}
+.he_inner .he_noticeList a{color:#444;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.he_inner .he_noticeList a:hover{color:#3b99fc}
+.he_inner .he_noticeList span{color:#999;font-size:12px;white-space:nowrap}
+
+/* 会员 */
+.he_inner .he_memberBanner{background:linear-gradient(100deg,#3b99fc,#6fb7ff);color:#fff;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.he_inner .he_memberBanner h2{color:#fff;border:0;padding:0;font-size:22px}
+.he_inner .he_memberBanner p{color:#eaf4ff;font-size:13px;margin-top:6px}
+.he_inner .he_points{font-size:32px;font-weight:700;color:#fff}
+.he_inner .he_points small{display:block;font-size:12px;font-weight:400;color:#eaf4ff}
+.he_inner .he_goodsGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.he_inner .he_goods{background:#fff;border:1px solid #e6e6e6;text-align:center;padding:14px}
+.he_inner .he_goods .he_thumb{height:92px;background:#f5faff;display:flex;align-items:center;justify-content:center;color:#3b99fc;font-size:32px;margin-bottom:10px}
+.he_inner .he_goods strong{font-size:13px;color:#333}
+.he_inner .he_goods span{display:block;color:#f60;font-size:13px;margin:4px 0}
+.he_inner .he_memberLevel{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #e6e6e6;background:#fff}
+.he_inner .he_memberLevel div{padding:14px;text-align:center;border-right:1px solid #eee}
+.he_inner .he_memberLevel div:last-child{border:0}
+.he_inner .he_memberLevel strong{display:block;font-size:14px;color:#333}
+.he_inner .he_memberLevel span{font-size:12px;color:#999}
+
+/* 餐饮/发票/候补 */
+.he_inner .he_sectionTitle{font-size:16px;font-weight:700;margin:18px 0 10px;padding-left:9px;border-left:3px solid var(--he_blue);color:#333}
+.he_inner .he_foodGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.he_inner .he_food{border:1px solid #e6e6e6;background:#fff;padding:12px}
+.he_inner .he_food .he_thumb{height:88px;background:#fff7ef;display:flex;align-items:center;justify-content:center;font-size:34px;color:#ff9c00;margin-bottom:8px}
+.he_inner .he_food strong{display:block;font-size:14px;color:#333}
+.he_inner .he_food .he_price{color:#f60;font-size:15px;margin:3px 0 7px}
+.he_inner .he_foodHead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:18px 0 10px}
+.he_inner .he_foodBadge{font-size:12px;color:#3b99fc;border:1px solid #bcdcff;background:#f2f8ff;padding:3px 9px;white-space:nowrap}
+.he_inner .he_foodPic{position:relative;height:158px;overflow:hidden;background:#f7f7f7;margin-bottom:9px}
+.he_inner .he_foodPic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.he_inner .he_food:hover .he_foodPic img{transform:scale(1.035)}
+.he_inner .he_foodTag{position:absolute;left:8px;top:8px;background:rgba(59,153,252,.92);color:#fff;font-size:11px;line-height:1;padding:4px 7px}
+.he_inner .he_foodDesc{font-size:12px;line-height:1.55;color:#888;min-height:37px;margin:4px 0}
+.he_inner .he_scenery h2{font-size:18px;margin-bottom:6px;color:#333}
+.he_inner .he_sceneryGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.he_inner .he_sceneryGrid figure{margin:0;border:1px solid #e6e6e6;background:#fff;padding:8px}
+.he_inner .he_sceneryGrid img{display:block;width:100%;height:210px;object-fit:cover}
+.he_inner .he_sceneryGrid figcaption{font-size:13px;color:#555;padding:8px 2px 2px}
+.he_inner .he_cartLine{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #eee;font-size:13px}
+.he_inner .he_ticketCard{border:1px solid #dbeafd;background:#fbfdff;padding:14px 18px;margin-bottom:12px}
+.he_inner .he_ticketCard .he_ticketTop{display:flex;justify-content:space-between;border-bottom:1px dashed #dbeafd;padding-bottom:8px;margin-bottom:8px;font-size:12px;color:#999}
+.he_inner .he_ticketCard .he_ticketRoute{display:flex;align-items:center;gap:18px}
+.he_inner .he_ticketCard .he_ticketRoute b{font-size:24px;color:#333}
+.he_inner .he_ticketCard .he_ticketRoute span{color:#666;font-size:13px}
+.he_inner .he_ticketCard .he_ticketRoute .he_trainNo{color:#3b99fc;font-size:16px;font-weight:700}
+.he_inner .he_ticketActions{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+
+/* 弹层提示 */
+.he_inner .he_toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.78);color:#fff;padding:11px 22px;border-radius:3px;font-size:14px;z-index:9999;display:none}
+.he_inner .he_toast.show{display:block}
+.he_inner .he_mask{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9990;display:flex;align-items:center;justify-content:center}
+.he_inner .he_popup{background:#fff;width:440px;max-width:calc(100% - 30px);border-radius:3px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.he_inner .he_popup h3{background:#f0f6fd;color:#333;font-size:15px;padding:12px 18px;margin:0;border-bottom:1px solid #dbeafd}
+.he_inner .he_popupBd{padding:18px;font-size:14px;color:#555;max-height:60vh;overflow:auto}
+.he_inner .he_popupBd p{margin:5px 0;color:#555}
+.he_inner .he_popupFt{display:flex;gap:10px;justify-content:flex-end;padding:0 18px 16px}
+
+/* 无障碍与敬老模式 */
+body.he_inner.he_access{font-size:16px}
+body.he_inner.he_access .he_ticketTable,body.he_inner.he_access .he_article{font-size:15px}
+body.he_inner.he_elderly{font-size:18px}
+body.he_inner.he_elderly .he_header .he_shell{height:96px}
+body.he_inner.he_elderly .he_navItem>a{font-size:18px;height:50px}
+body.he_inner.he_elderly .he_button,body.he_inner.he_elderly .he_soft{font-size:17px;padding:10px 22px}
+
+/* 官方页脚：友情链接 + 四个二维码 + 灰版权条（实测 194px + 80px） */
+.he_inner .he_ofFooter{background:#f8f8f8;margin-top:40px;color:#333}
+.he_inner .he_ofFootCon{width:1200px;padding:20px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;min-height:194px;box-sizing:border-box}
+.he_inner .he_ofFootTit{font-size:14px;line-height:54px;color:#333;font-weight:400;margin:0}
+.he_inner .he_ofFootLinks{width:520px;padding-left:60px;box-sizing:border-box}
+.he_inner .he_ofFootLinks ul{display:flex;flex-wrap:wrap;gap:10px 20px;list-style:none;margin:0;padding:0}
+.he_inner .he_ofFootLinks li{width:200px}
+.he_inner .he_ofFootLinks img{width:200px;height:34px;border:1px solid #dedede;background:#fff;display:block;box-sizing:border-box}
+.he_inner .he_ofFootCode{display:flex;gap:30px;list-style:none;margin:0;padding:0;flex:1;justify-content:flex-end}
+.he_inner .he_ofFootCode li{text-align:left}
+.he_inner .he_ofFootCode .he_ofCodePic{position:relative;width:86px;height:86px}
+.he_inner .he_ofFootCode img{display:block}
+.he_inner .he_ofFootCode .he_ofQr{width:86px;height:86px;object-fit:contain}
+.he_inner .he_ofFootCode li:last-child{margin-right:158px}
+.he_inner .he_ofCodeTips{position:absolute;left:100%;margin-left:8px;top:0;width:140px;font-size:12px;line-height:1.7;color:#666;background:#fff;border:1px solid #e6e6e6;padding:8px 10px;box-sizing:border-box}
+.he_inner .he_ofCopy{background:#666;color:#c1c1c1;font-size:14px;padding:10px 0;min-height:80px;box-sizing:border-box;position:relative}
+.he_inner .he_ofCopy p{line-height:30px;color:#c1c1c1;font-size:14px;margin:0;text-align:center}
+.he_inner .he_ofCopy a{color:#c1c1c1}
+.he_inner .he_ofCopy .he_ofGongan{display:inline-block;vertical-align:middle;margin-right:4px}
+.he_inner .he_ofCopy .he_ofGongan img{display:inline-block;width:20px;height:20px;vertical-align:middle}
+.he_inner .he_ofA11yBtn{position:absolute;right:120px;bottom:12px;width:131px;height:47px}
+.he_inner .he_ofA11yBtn img{width:131px;height:47px;display:block}
+.he_inner .he_top{right:18px;bottom:20px;background:#fff;border-color:#ddd;color:#3b99fc;width:40px;height:40px;padding:0;font-size:18px;border-radius:3px}
+
+/* 登录/注册等旧页面兼容 */
+.he_inner .he_loginLayout{grid-template-columns:1fr 420px;margin-top:0}
+.he_inner .he_registerLayout{grid-template-columns:minmax(0,760px) 1fr;margin-top:0}
+.he_inner .he_orderLayout{grid-template-columns:190px minmax(0,1fr);margin-top:0}
+.he_inner .he_orderNav{border:1px solid #e6e6e6;background:#fff;padding:0 0 8px}
+.he_inner .he_orderNav strong{background:#f0f6fd;border-bottom:1px solid #dbeafd;padding:12px 15px;display:block;margin:0}
+.he_inner .he_orderNav a{padding:8px 15px;border-left:3px solid transparent}
+.he_inner .he_orderNav a[aria-current]{border-left-color:#3b99fc;background:#f5faff}
+
+@media(max-width:1100px){
+  .he_inner .he_headSearch{display:none}
+  .he_inner .he_navItem>a{padding:0 15px;font-size:14px}
+  .he_inner .he_userLayout,.he_inner .he_infoLayout{grid-template-columns:170px minmax(0,1fr)}
+  .he_inner .he_quickGrid{grid-template-columns:repeat(3,1fr)}
+  .he_inner .he_seatGrid5{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:760px){
+  .he_inner .he_topbar{display:none}
+  .he_inner .he_header .he_shell{height:auto;padding:10px 0;flex-wrap:wrap}
+  .he_inner .he_brandText{display:none}
+  .he_inner .he_nav .he_shell{flex-wrap:wrap;height:auto}
+  .he_inner .he_navItem>a{height:38px;line-height:38px;padding:0 10px;font-size:13px}
+  .he_inner .he_dropdown{top:38px}
+  .he_inner .he_userLayout,.he_inner .he_infoLayout{grid-template-columns:1fr}
+  .he_inner .he_sideNav,.he_inner .he_infoSide{min-height:0}
+  .he_inner .he_sideNav a{display:inline-block;border-left:0;padding:6px 10px}
+  .he_inner .he_stats,.he_inner .he_serviceGrid,.he_inner .he_goodsGrid,.he_inner .he_foodGrid{grid-template-columns:repeat(2,1fr)}
+  .he_inner .he_foodHead{display:block}
+  .he_inner .he_foodBadge{display:inline-block;margin-top:8px}
+  .he_inner .he_sceneryGrid{grid-template-columns:1fr}
+  .he_inner .he_sceneryGrid img{height:180px}
+  .he_inner .he_insuranceHero{grid-template-columns:1fr}
+  .he_inner .he_insuranceHero img{min-height:130px}
+  .he_inner .he_seatGrid{grid-template-columns:1fr}
+  .he_inner .he_ticketTable{display:block;overflow:auto;white-space:nowrap}
+  .he_inner .he_officialTable{display:table;white-space:normal}
+  .he_inner .he_filterLine{flex-wrap:wrap}
+  .he_inner .he_filterLine>label{flex-basis:100%;text-align:left}
+  .he_inner .he_filterTip{display:none}
+  .he_inner .he_pageHead{display:block}
+}

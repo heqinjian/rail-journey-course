@@ -1,0 +1,152 @@
+/* 何秦剑 | 24001010418 | 2026-12-07 | Doubao */
+/* 铁路保险：面包屑 + 文章框 + 保障方案对照表 + 我的保单列表 */
+
+/* ===== 通用版式（与站车服务页一致） ===== */
+.he_inner .he_ofWrap { width: 1190px; margin: 0 auto; }
+
+.he_inner .he_ofCrumb { height: 50px; line-height: 50px; font-size: 12px; color: #666; }
+.he_inner .he_ofCrumb a { color: #666; }
+.he_inner .he_ofCrumb a:hover { color: #3b99fc; }
+
+.he_inner .he_ofArticle {
+  width: 1150px;
+  margin: 21px auto 0;
+  padding: 0 40px 40px;
+  background: #fff;
+  border: 1px solid #e1e1e1;
+  box-sizing: border-box;
+}
+
+.he_inner .he_ofArtTitle {
+  font-size: 26px;
+  line-height: 34px;
+  font-weight: 700;
+  color: #333;
+  text-align: center;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.he_inner .he_ofCont { padding: 0 0 20px; }
+
+.he_inner .he_ofSubTit {
+  position: relative;
+  height: 32px;
+  line-height: 32px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  margin: 20px 0 0;
+  padding-left: 13px;
+}
+
+.he_inner .he_ofSubTit::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 3px;
+  height: 16px;
+  background: #3b99fc;
+}
+
+.he_inner .he_ofPara { font-size: 20px; line-height: 40px; color: #333; margin: 20px 0 0; }
+
+/* ===== 保障方案对照表 ===== */
+.he_inner .he_ofInsTableBox { overflow-x: auto; margin-top: 20px; border: 1px solid #e1e1e1; }
+
+.he_inner .he_ofInsTable { width: 100%; border-collapse: collapse; font-size: 14px; }
+
+.he_inner .he_ofInsTable th,
+.he_inner .he_ofInsTable td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+  color: #333;
+  line-height: 1.8;
+  vertical-align: middle;
+}
+
+.he_inner .he_ofInsTable thead th {
+  background: #f5f5f5;
+  font-weight: 700;
+  color: #333;
+  border-bottom: 1px solid #e1e1e1;
+}
+
+.he_inner .he_ofInsTable .he_ofInsDim {
+  color: #666;
+  background: #fafafa;
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.he_inner .he_ofInsNote { font-size: 13px; color: #888; line-height: 1.9; margin: 16px 0 0; }
+
+/* ===== 我的保单 ===== */
+.he_inner .he_ofInsPolicyBox { overflow-x: auto; margin-top: 20px; border: 1px solid #e1e1e1; }
+
+.he_inner .he_ofInsPolicy { width: 100%; border-collapse: collapse; font-size: 14px; }
+
+.he_inner .he_ofInsPolicy th,
+.he_inner .he_ofInsPolicy td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+  color: #333;
+  white-space: nowrap;
+}
+
+.he_inner .he_ofInsPolicy thead th {
+  background: #f5f5f5;
+  font-weight: 700;
+  color: #333;
+}
+
+.he_inner .he_ofInsStatus {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 2px;
+  font-size: 12px;
+  color: #888;
+  background: #f5f5f5;
+}
+
+.he_inner .he_ofInsStatus.he_ofInsOn { color: #22cd6e; background: #eafaf1; }
+
+.he_inner .he_ofInsOps { display: flex; gap: 10px; justify-content: center; }
+
+.he_inner .he_ofInsLink {
+  border: 0;
+  background: transparent;
+  color: #3b99fc;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0;
+}
+
+.he_inner .he_ofInsLink:hover { text-decoration: underline; }
+
+/* ===== 未登录空状态 ===== */
+.he_inner .he_ofInsEmpty {
+  padding: 60px 0;
+  text-align: center;
+}
+
+.he_inner .he_ofInsEmptyTit { font-size: 18px; color: #333; margin: 0 0 10px; }
+
+.he_inner .he_ofInsEmptySub { font-size: 13px; color: #888; margin: 0 0 24px; }
+
+.he_inner .he_ofInsLogin {
+  display: inline-block;
+  width: 160px;
+  height: 40px;
+  line-height: 40px;
+  border-radius: 2px;
+  background: var(--he_orange, #ff7f00);
+  color: #fff;
+  font-size: 15px;
+}
+
+.he_inner .he_ofInsLogin:hover { background: var(--he_orange-dark, #e86f00); color: #fff; }

@@ -1,0 +1,280 @@
+/* 何秦剑 | 24001010418 | 2026-12-07 | Doubao */
+/* 餐饮·特产：横幅检索条、餐食卡片与购物车（对照 official dining_common_css） */
+
+/* ===== 横幅与检索条 ===== */
+.he_inner .he_ofDing { background: #fff; }
+
+.he_inner .he_ofDingBanner {
+  position: relative;
+  height: 630px;
+  overflow: hidden;
+  background: #f5f5f5 url('/images/official/dining/bg_search.jpg') center top / auto no-repeat;
+}
+
+.he_inner .he_ofDingSearch {
+  position: relative;
+  width: 980px;
+  height: 56px;
+  margin: 300px auto 0;
+  display: flex;
+  background: #fff;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+}
+
+.he_inner .he_ofDingItem {
+  position: relative;
+  width: 210px;
+  height: 56px;
+  border-right: 1px solid #e6e6e6;
+  background: #fff;
+}
+
+.he_inner .he_ofDingLabel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60px;
+  padding-left: 10px;
+  height: 56px;
+  line-height: 56px;
+  font-size: 16px;
+  color: #666;
+  pointer-events: none;
+}
+
+.he_inner .he_ofDingInp {
+  width: 100%;
+  height: 56px;
+  padding: 13px 10px 15px 70px;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  color: #333;
+  outline: none;
+}
+
+.he_inner .he_ofDingTime .he_ofDingLabel { display: none; }
+
+.he_inner .he_ofDingTime .he_ofDingIco {
+  position: absolute;
+  left: 10px;
+  top: 19px;
+  width: 16px;
+  height: 17px;
+  background: url('/images/official/dining/date_search.png') center center / contain no-repeat;
+}
+
+.he_inner .he_ofDingTime .he_ofDingInp { padding-left: 36px; }
+
+.he_inner .he_ofDingTime { border-radius: 3px 0 0 3px; }
+
+.he_inner .he_ofDingTime .he_ofDingInp::-webkit-calendar-picker-indicator { display: none; }
+
+.he_inner .he_ofDingBtn { width: 137px; height: 56px; }
+
+.he_inner .he_ofDingBtn button {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--he_orange, #ff7f00);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 0 3px 3px 0;
+}
+
+.he_inner .he_ofDingBtn button:hover { background: var(--he_orange-dark, #e86f00); }
+
+/* ===== 结果区 ===== */
+.he_inner .he_ofDingMain[hidden] { display: none; }
+
+.he_inner .he_ofDingMain {
+  width: 1190px;
+  margin: 40px auto 60px;
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.he_inner .he_ofDingGroups { flex: 1; min-width: 0; }
+
+.he_inner .he_ofDingGroup { margin-bottom: 36px; }
+
+.he_inner .he_ofDingShop {
+  padding-left: 12px;
+  border-left: 3px solid #3b99fc;
+  font-size: 20px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.he_inner .he_ofDingGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.he_inner .he_ofDingCard {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.he_inner .he_ofDingPic { height: 168px; overflow: hidden; background: #f5f5f5; }
+
+.he_inner .he_ofDingPic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.he_inner .he_ofDingInfo { padding: 14px 16px 16px; }
+
+.he_inner .he_ofDingName {
+  font-size: 16px;
+  color: #333;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.he_inner .he_ofDingMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  min-height: 20px;
+}
+
+.he_inner .he_ofDingTag {
+  padding: 1px 8px;
+  border: 1px solid #3b99fc;
+  color: #3b99fc;
+  font-size: 12px;
+  border-radius: 2px;
+}
+
+.he_inner .he_ofDingSpec { font-size: 12px; color: #888; }
+
+.he_inner .he_ofDingFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.he_inner .he_ofDingPrice { color: var(--he_price, #f60); font-weight: 700; font-size: 16px; }
+
+.he_inner .he_ofDingAdd {
+  border: 1px solid var(--he_orange, #ff7f00);
+  background: #fff;
+  color: var(--he_orange, #ff7f00);
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.he_inner .he_ofDingAdd:hover { background: var(--he_orange, #ff7f00); color: #fff; }
+
+/* ===== 购物车 ===== */
+.he_inner .he_ofDingCart {
+  width: 320px;
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  position: sticky;
+  top: 20px;
+}
+
+.he_inner .he_ofDingCartTit {
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+  font-size: 16px;
+  font-weight: 700;
+  color: #333;
+}
+
+.he_inner .he_ofDingCartEmpty {
+  padding: 36px 16px;
+  text-align: center;
+  color: #888;
+  font-size: 13px;
+}
+
+.he_inner .he_ofDingCartList { max-height: 360px; overflow-y: auto; }
+
+.he_inner .he_ofDingCartRow {
+  display: grid;
+  grid-template-columns: 1fr 72px 76px 76px;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.he_inner .he_ofDingCartName {
+  font-size: 13px;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.he_inner .he_ofDingCartPrice,
+.he_inner .he_ofDingCartSub { font-size: 13px; color: #666; text-align: right; }
+
+.he_inner .he_ofDingCartSub { color: var(--he_price, #f60); font-weight: 700; }
+
+.he_inner .he_ofDingStepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.he_inner .he_ofDingStepper button {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  line-height: 20px;
+  padding: 0;
+}
+
+.he_inner .he_ofDingStepper span { font-size: 13px; min-width: 18px; text-align: center; }
+
+.he_inner .he_ofDingCartFoot { padding: 16px; }
+
+.he_inner .he_ofDingTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 14px;
+}
+
+.he_inner .he_ofDingTotal b { color: var(--he_price, #f60); font-size: 18px; }
+
+.he_inner .he_ofDingSubmit {
+  width: 100%;
+  height: 40px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--he_orange, #ff7f00);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.he_inner .he_ofDingSubmit:hover { background: var(--he_orange-dark, #e86f00); }
+
+.he_inner .he_ofDingSubmit:disabled { background: #ccc; cursor: not-allowed; }

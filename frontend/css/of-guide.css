@@ -1,0 +1,36 @@
+/* 何秦剑 | 24001010418 | 2026-12-07 | Doubao */
+/* 铁路出行指南页（复刻 ticket/railway.html）：1150px 白底面板 + 居中标题 + 页签 + 时刻表真表格 + 注意事项 */
+
+.he_inner .he_guideWrap{width:1150px;margin:0 auto;padding:0 0 50px}
+.he_inner .he_qCrumb{height:50px;line-height:50px;font-size:12px;color:#666}
+.he_inner .he_qCrumb a{color:#666}
+.he_inner .he_qCrumb a:hover{color:#3b99fc}
+.he_inner .he_qCrumb .sep{margin:0 6px;color:#999}
+
+.he_inner .he_guidePanel{background:#fff;border:1px solid #e1e1e1;padding:26 30px 30px}
+.he_inner .he_guideTitle{text-align:center;font-size:20px;font-weight:700;color:#333;margin:10px 0 22px}
+.he_inner .he_guideTitle2{margin-top:34px}
+
+/* 页签 */
+.he_inner .he_guideTabHead{display:flex;border-bottom:1px solid #eee}
+.he_inner .he_guideTabHead button{border:0;background:transparent;font-size:14px;color:#666;padding:8px 18px;cursor:pointer}
+.he_inner .he_guideTabHead button.on{color:#3b99fc;font-weight:700;border-bottom:2px solid #3b99fc}
+.he_inner .he_guideLine{margin:16px 0;font-size:14px;color:#333;line-height:26px}
+.he_inner .he_guideLine p{margin:0 0 6px}
+
+/* 时刻表表格（蓝色表头 + 斑马纹，按官网实测） */
+.he_inner .he_guideTableWrap{overflow-x:auto}
+.he_inner table.he_guideTable{width:100%;border-collapse:collapse;margin:6px 0 10px}
+.he_inner table.he_guideTable thead th{background:#3b99fc;color:#fff;font-weight:400;font-size:14px;padding:10px 8px;text-align:center}
+.he_inner table.he_guideTable td{padding:10px 8px;text-align:center;font-size:14px;color:#333;border-bottom:1px solid #eee}
+.he_inner table.he_guideTable tbody tr:nth-child(even){background:#f7f9fc}
+
+/* 注意事项浅蓝底框 */
+.he_inner .he_guideNotice{margin-top:26px;border:1px solid #dcecfb;background:#f4f9ff;padding:20px 24px}
+.he_inner .he_guideNotice h2{font-size:16px;font-weight:700;text-align:center;margin:0 0 12px}
+.he_inner .he_guideNotice p{font-size:14px;color:#333;line-height:26px;margin:0}
+
+@media (max-width:640px){
+  .he_inner .he_guideWrap{max-width:100%}
+  .he_inner .he_guidePanel{padding:14px}
+}

@@ -1,0 +1,49 @@
+/* 何秦剑 | 24001010418 | 2026-12-07 | Doubao */
+/* 车站引导 / 站车风采页（复刻 mormhweb/czyd_2143 与 zcfc_2548，尺寸按官网实测：页宽 960，左栏 213，右栏 710） */
+.he_inner .he_ofStationWrap{width:960px;margin:0 auto;display:flex;justify-content:flex-start;gap:17px;padding:4px 0 40px 10px;background:#fff}
+
+/* ===== 左侧省份导航 ===== */
+.he_inner .he_ofStationSide{flex:0 0 213px;background:#d3edfd;padding-top:2px;min-height:730px}
+.he_inner .he_ofStationCol{margin:0;padding:0;list-style:none}
+.he_inner .he_ofStationCol dt{height:28px;line-height:28px;padding-left:30px;font-weight:bold;font-size:14px;color:#1d1d1d;background:url('/images/official/station/btbj_3.gif') no-repeat}
+.he_inner .he_ofStationCol dd{float:left;width:100px;line-height:25px;padding-left:30px;margin:0;background:url('/images/official/station/pic_29.gif') no-repeat 5px 50%}
+.he_inner .he_ofStationCol dd a{color:#26599A;font-size:14px;text-decoration:none}
+.he_inner .he_ofStationCol dd a:hover{color:#CC0000;text-decoration:underline}
+
+/* ===== 右侧面包屑条 ===== */
+.he_inner .he_ofStationMain{flex:0 0 710px}
+.he_inner .he_ofCrumbBar{display:flex;height:31px;overflow:hidden}
+.he_inner .he_ofCrumbL{flex:0 0 8px;width:8px;height:31px;background:url('/images/official/station/c_l.gif') no-repeat left top}
+.he_inner .he_ofCrumbR{flex:0 0 9px;width:9px;height:31px;background:url('/images/official/station/c_r.gif') no-repeat right top}
+.he_inner .he_ofCrumbC{flex:1;margin:0 9px;line-height:31px;background:url('/images/official/station/c_b.gif') repeat-x left top;font-size:12px;color:#26599A;padding:0 8px}
+.he_inner .he_ofCrumbC img{display:inline-block;margin:0;vertical-align:middle}
+.he_inner .he_ofCrumbC a{color:#26599A;font-size:12px;text-decoration:none}
+.he_inner .he_ofCrumbC a:hover{text-decoration:underline}
+
+/* ===== 右侧内容边框（九宫格角边图 b1..b8） ===== */
+.he_inner .he_ofContent{margin-top:8px}
+.he_inner .he_bTop,.he_inner .he_bBot{display:flex;height:10px;overflow:hidden}
+.he_inner .he_bTopL{flex:0 0 8px;background:url('/images/official/station/b1.gif') no-repeat left top}
+.he_inner .he_bTopC{flex:1;background:url('/images/official/station/b2.gif') repeat-x left top}
+.he_inner .he_bTopR{flex:0 0 9px;background:url('/images/official/station/b3.gif') no-repeat right top}
+.he_inner .he_bCen{display:flex}
+.he_inner .he_bCenL{flex:0 0 9px;background:url('/images/official/station/b4.gif') repeat-y left top}
+.he_inner .he_bCenR{flex:0 0 9px;background:url('/images/official/station/b8.gif') repeat-y right top}
+.he_inner .he_bCenC{flex:1;padding:15px;min-height:600px;background:#fff}
+.he_inner .he_bBotL{flex:0 0 8px;background:url('/images/official/station/b5.gif') no-repeat left top}
+.he_inner .he_bBotC{flex:1;background:url('/images/official/station/b6.gif') repeat-x left top}
+.he_inner .he_bBotR{flex:0 0 9px;background:url('/images/official/station/b7.gif') no-repeat right top}
+
+/* 默认地图视图 */
+.he_inner .TRS_Editor{text-align:center}
+.he_inner .TRS_Editor img{margin:0 auto}
+
+/* ===== 省份车站/风采卡片列表（list_pic） ===== */
+.he_inner .he_ofContent:after{clear:both;content:'.';display:block;height:0;visibility:hidden;overflow:hidden}
+.he_inner .list_pic{list-style:none;margin:0;padding:0;clear:both}
+.he_inner .list_pic li{float:left;width:220px;padding:10px 29px;background:#fff;line-height:21px;text-align:center}
+.he_inner .list_pic img{border:1px solid #DCDDDD;vertical-align:top;border-radius:4px;margin:0 auto;box-shadow:0 1px 3px rgba(34,25,25,.2)}
+.he_inner .list_pic img:hover{border-color:#999}
+.he_inner .list_pic h3{font-size:14px;font-weight:normal;height:30px;line-height:30px;margin:6px 0 0}
+.he_inner .list_pic h3 a{font-size:14px;color:#333;text-decoration:none}
+.he_inner .list_pic h3 a:hover{color:#CC0000;text-decoration:underline}

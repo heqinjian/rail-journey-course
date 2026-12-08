@@ -1,0 +1,16 @@
+/* 何秦剑 | 24001010418 | 2026-12-07 | Doubao */
+/* 温馨服务表单页（重点旅客 / 遗失物品 / 接送站 / 意见反馈）
+   正文框沿用 of-service.css 的 .he_ofArticle / .he_ofCrumb 实测版式，这里只补表单与说明样式 */
+.he_inner .he_svcForm{margin:24px 0 0}
+.he_inner .he_svcRow{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.he_inner .he_svcRow label{flex:1 1 220px;font-size:14px;color:#333}
+.he_inner .he_svcRow label.he_svcLabel{flex:0 0 110px;text-align:right}
+.he_inner .he_svcRow input,
+.he_inner .he_svcRow select,
+.he_inner .he_svcRow textarea{
+  width:100%;height:36px;border:1px solid #dcdcdc;border-radius:2px;padding:0 10px;font-size:14px;color:#333;background:#fff;box-sizing:border-box}
+.he_inner .he_svcRow textarea{height:96px;padding:10px;resize:vertical;line-height:1.6}
+.he_inner .he_svcRow input:focus,.he_inner .he_svcRow select:focus,.he_inner .he_svcRow textarea:focus{border-color:#3b99fc;outline:none}
+.he_inner .he_svcActions{margin-top:8px}
+.he_inner .he_svcActions .he_button{height:36px;min-width:120px}
+.he_inner .he_svcNotice{margin:20px 0 0;padding:12px 14px;background:#f7fbff;border:1px solid #dbeafd;color:#5b7fa6;font-size:13px;line-height:1.7}

@@ -1,7 +1,429 @@
-<!doctype html>
 <!-- 何秦剑 | 24001010418 | 2026-12-03 | Codex GPT-6 -->
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>登录 - 铁路出行</title><link rel="icon" href="/images/train.png"><link rel="stylesheet" href="/css/heqinjian.css">
-<script defer src="/js/stations.js"></script><script defer src="/js/app.js"></script></head>
-<body data-page="login"><header id="yuan_header"></header><main id="yuan_main"></main><footer id="yuan_footer"></footer>
-<noscript>请启用 JavaScript 使用铁路出行。</noscript></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国铁路12306 - 登录</title>
+<link rel="shortcut icon" href="otn/images/favicon.ico" type="image/x-icon">
+<link href="css/heqinjian.css?v=20261208a" rel="stylesheet">
+<link href="otn/css/global.css" rel="stylesheet">
+<link href="otn/css/common.css" rel="stylesheet">
+<link href="otn/css/public.css" rel="stylesheet">
+<link href="otn/css/login.css" rel="stylesheet">
+<link href="otn/fonts/iconfont.css" rel="stylesheet">
+<style>
+.loginSlide .bd ul li{background-position:center center;background-repeat:no-repeat;background-size:cover;display:none}
+.loginSlide .bd ul li.on{display:block}
+.loginSlide .hd{display:none}
+.loginSlide .hd li{float:left;width:10px;height:10px;margin:0 6px;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer;list-style:none}
+.loginSlide .hd li.on{background:#fff}
+.login-box .login-hd li.login-hd-code{margin-right:60px}
+.login-hd li a{color:#333;font-size:16px}
+.login-hd li.active a{color:#3b99fc}
+.login-hd-account a{color:#666}
+.login-error{margin:2px 0 8px}
+.login-error span{color:#f3343a;font-size:13px}
+.login-box .login-ft{margin-top:0}
+.login-code .code-pic{display:flex;align-items:center;justify-content:center;background:#fff}
+.login-code .login-code-ft{border-top:1px solid #eee}
+</style>
+</head>
+<body class="page-login">
+<div class="header">
+  <div class="wrapper">
+    <div class="header-con">
+      <h1 class="logo"><a href="/index.html">中国铁路12306</a></h1>
+      <div class="header-welcome">欢迎登录12306</div>
+    </div>
+  </div>
+</div>
+
+<div class="login-panel">
+  <div class="loginSlide">
+    <div class="bd"><ul>
+      <li class="on" style="background-image:url('images/login/banner-login-20200924.jpg')"></li>
+      <li style="background-image:url('images/login/banner-login-20200629.jpg')"></li>
+    </ul></div>    <div class="hd"><ul></ul></div>
+  </div>
+
+  <div class="login-box">
+    <ul class="login-hd">
+      <li class="login-hd-code active"><a href="javascript:;">账号登录</a></li>
+      <li class="login-hd-account"><a href="javascript:;">扫码登录</a></li>
+    </ul>
+    <div class="login-bd">
+      <div class="login-account">
+        <div class="login-item" style="height:44px">
+          <label class="item-label" style="top:12px"><i class="icon icon-user"></i></label>
+          <input type="text" class="input" id="J-userName" placeholder="用户名/邮箱/手机号" style="height:44px;line-height:44px" autocomplete="off" aria-label="请输入用户名">
+        </div>
+        <div class="login-item" style="height:44px">
+          <label class="item-label" style="top:12px"><i class="icon icon-pwd"></i></label>
+          <input type="password" class="input" id="J-password" placeholder="密码" style="height:44px;line-height:44px" autocomplete="current-password" aria-label="请输入密码">
+        </div>
+        <div class="login-error" id="J-login-error" role="alertdialog" style="display:none"><i class="icon icon-plaint-fill"></i><span>用户名或密码输入错误</span></div>
+        <div class="login-btn">
+          <a id="J-login" href="javascript:;" class="btn btn-primary form-block">立即登录</a>
+        </div>
+        <div class="login-txt">
+          <a href="/register.html" class="txt-primary">注册12306账号</a>
+          <span>|</span>
+          <a href="/guide.html" class="txt-lighter">忘记密码？</a>
+        </div>
+      </div>
+
+      <div class="login-code" style="display:none">
+        <div class="login-code-con">
+          <div class="login-code-main">
+            <div class="code-pic"><img src="otn/images/login/qr-demo.png" alt="登录二维码" style="width:158px;height:158px"></div>
+          </div>
+          <div class="login-code-txt">打开<span class="txt-primary">12306手机APP</span> 扫描二维码</div>
+          <div class="login-code-txt"><a href="/register.html" class="txt-primary">注册12306账号</a></div>
+        </div>
+        <ul class="login-code-ft">
+          <li><i class="icon icon-scan"></i>扫一扫登录</li>
+          <li><i class="icon icon-quick"></i>更快</li>
+          <li class="last"><i class="icon icon-safe"></i>更安全</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="login-ft">
+      <p>铁路12306每日5:00至次日1:00（周二为5:00至24:00）提供购票、改签、变更到站业务办理， 全天均可办理退票等其他服务。</p>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+      <div class="footer-con wrapper">
+        <div class="foot-links" style="margin-right: 20px">
+          <h2 class="foot-con-tit">友情链接</h2>
+          <ul class="foot-links-list">
+            <li>
+              <a href="http://www.china-railway.com.cn/" target="_blank">
+                <img src="otn/images/link05.png" alt="" />
+              </a>
+            </li>
+            <li>
+              <a href="http://www.china-ric.com/" target="_blank">
+                <img src="otn/images/link02.png" alt="" />
+              </a>
+            </li>
+            <li>
+              <a href="http://www.95306.cn/" target="_blank">
+                <img src="otn/images/link03.png" alt="" />
+              </a>
+            </li>
+            <li>
+              <a href="http://www.95572.com/" target="_blank">
+                <img src="otn/images/link04.png" alt="" />
+              </a>
+            </li>
+          </ul>
+        </div>
+        <ul class="foot-code">
+          <li style="width: 140px">
+            <h2 class="foot-con-tit">中国铁路官方微信</h2>
+            <div class="code-pic">
+              <img src="otn/images/zgtlwb.png" />
+            </div>
+          </li>
+          <li style="width: 140px">
+            <h2 class="foot-con-tit">中国铁路官方微博</h2>
+            <div class="code-pic">
+              <img src="otn/images/zgtlwx.png" />
+            </div>
+          </li>
+          <li style="width: 110px">
+            <h2 class="foot-con-tit">12306 公众号</h2>
+            <div class="code-pic">
+              <img src="otn/images/public.png" />
+            </div>
+          </li>
+          <li style="width: 110px">
+            <h2 class="foot-con-tit">铁路12306</h2>
+            <div class="code-pic">
+              <img src="otn/images/download.png" />
+              <div class="code-tips">
+                官方APP下载，目前铁路未授权其他网站或APP开展类似服务内容，敬请广大用户注意。
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="footer-txt" style="position: relative;">
+        <p>
+          <span class="mr">版权所有©2008-2027</span>
+          <span>中国铁道科学研究院集团有限公司</span>
+          <span>技术支持：铁旅科技有限公司</span>
+        </p>
+        <p>
+          <span class="mr">
+        	<img src="otn/images/gongan.png" alt="公安" style="width: 13px" />
+	        <a
+	          target="blank"
+	          href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010802038392"
+	          style="color: #c1c1c1"
+	          >京公网安备 11010802038392号</a
+	        >
+	      </span>
+	      <span class="mr">|</span>
+          <span class="mr">京ICP备05020493号-4</span>
+          <span class="mr">|</span>
+          <span>ICP证：京B2-20202537</span>
+        </p>
+        <div style="position: absolute;top: 17px;left: 50%;margin-left: 350px;">
+	       <img src="otn/images/footer-slh.jpg" style="display: block;width: 130px;height: 46px;" alt="适老化无障碍服务"/>
+	     </div>
+      </div>
+    </div>
+    <!-- <div
+      id="login_slide_mask"
+      style="
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        background: #000;
+        opacity: 0.5;
+        z-index: 5000;
+        display: none;
+      "
+    ></div> -->
+    <!-- <div
+      class="up-box"
+      id="login_slide_box"
+      style="
+        width: 450px;
+        left: 50%;
+        top: 170px;
+        margin-left: -250px;
+        display: none;
+        border-radius: 6px;
+      "
+    >
+      <div class="up-box-hd">
+        温馨提示<a href="javascript:;" id="close_btn">关闭</a>
+      </div>
+      <div class="up-box-bd">
+        <div class="box-psw-code">
+          <div class="code-tit">请按住滑块拖动到最右边，完成校验。</div>
+          文本验证码
+          <div class="code-pic"><img src="otn/images/code-text.png" alt="" /></div>
+          <div id="J-slide-passcode" class="nc-container"></div>
+        </div>
+      </div>
+    </div> -->
+    <!-- 选择验证方式 -->
+    <div
+      class="modal-login"
+      id="modal"
+      role="alertdialog"
+      tabindex="-1"
+      aria-label="请选择登录验证方式框"
+      style="
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        margin-top: -126px;
+        margin-left: -190px;
+        display: none;
+      "
+    >
+      <div class="modal-login-tit">
+        <h2>选择验证方式</h2>
+        <a
+          href="javascript:;"
+          class="close"
+          id="short_message_close"
+          title="关闭"
+          ><i class="icon icon-close"></i
+        ></a>
+      </div>
+      <!-- 验证选择 -->
+      <div class="login-box">
+        <ul class="login-hd" id="verification">
+          <li class="login-hd-slide active" type="1">
+            <a href="javascript:;">滑动验证</a>
+          </li>
+          <li class="" type="0" style="display: none">
+            <a href="javascript:;">短信验证</a>
+          </li>
+        </ul>
+        <div class="login-code-item" style="display: none" id="short_message">
+          <div style="width: 320px; padding: 20px 0; margin: 0 auto">
+            <div>
+              <label for="id_card" style="position: absolute; top: -6000px"
+                >请输入登录账号绑定的证件号后4位</label
+              >
+              <input
+                type="text"
+                class="input"
+                style="width: 320px; height: 44px; line-height: 34px"
+                id="id_card"
+                placeholder="请输入登录账号绑定的证件号后4位"
+                maxlength="4"
+              />
+            </div>
+            <div style="margin-top: 20px">
+              <a
+                href="javascript:;"
+                class="btn btn-disabled"
+                style="width: 100px"
+                id="verification_code"
+                >获取验证码</a
+              >
+              <label
+                for="verification_code"
+                style="position: absolute; top: -6000px"
+                >请输入验证码</label
+              >
+              <input
+                type="text"
+                class="input"
+                style="
+                  float: left;
+                  width: 200px;
+                  margin-right: 20px;
+                  height: 44px;
+                  line-height: 34px;
+                "
+                placeholder="输入验证码"
+                id="code"
+                maxlength="6"
+              />
+            </div>
+            <div
+              style="margin-top: 5px; color: red; display: none"
+              id="message"
+              role="alertdialog"
+              tabindex="-1"
+              aria-label="错误提示框"
+            >
+              <p></p>
+            </div>
+            <div style="margin-top: 20px">
+              <a
+                href="javascript:;"
+                class="btn btn-primary"
+                style="width: 320px"
+                id="sureClick"
+                >确定</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="login-code-item" id="slide">
+          <div class="up-box-bd">
+            <div class="box-psw-code">
+              <!-- 文本验证码 -->
+              <div class="code-pic">
+                <img
+                  src="otn/images/slide.png"
+                  alt="滑动验证码"
+                  style="width: 280px; height: 144px"
+                />
+              </div>
+              <div
+                id="J-slide-passcode"
+                class="nc-container"
+                style="left: -30px; position: relative"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+
+<script>
+/* 何秦剑 | 24001010418 | 2026-12-03 | Codex GPT-6 */
+(function () {
+  'use strict';
+  var qs = function (s, c) { return (c || document).querySelector(s); };
+  var qsa = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* 轮播 */
+  var bd = qs('.loginSlide .bd ul'), hd = qs('.loginSlide .hd ul');
+  var slides = qsa('li', bd), dots = [];
+  if (hd && slides.length) {
+    dots = slides.map(function (_, i) {
+      var li = document.createElement('li');
+      if (i === 0) li.className = 'on';
+      li.addEventListener('mouseenter', function () { go(i); });
+      hd.appendChild(li);
+      return li;
+    });
+    var idx = 0, timer;
+    function go(i) {
+      idx = (i + slides.length) % slides.length;
+      slides.forEach(function (s, j) { s.classList.toggle('on', j === idx); });
+      dots.forEach(function (d, j) { d.classList.toggle('on', j === idx); });
+    }
+    function play() { clearInterval(timer); timer = setInterval(function () { go(idx + 1); }, 5000); }
+    play();
+  }
+
+  /* 登录方式切换 */
+  var tabCode = qs('.login-hd-code'), tabAccount = qs('.login-hd-account');
+  var account = qs('.login-account'), code = qs('.login-code');
+  function switchTab(showAccount) {
+    tabCode.classList.toggle('active', showAccount);
+    tabAccount.classList.toggle('active', !showAccount);
+    account.style.display = showAccount ? 'block' : 'none';
+    code.style.display = showAccount ? 'none' : 'block';
+    if (showAccount) { var u = qs('#J-userName'); if (u) u.focus(); }
+  }
+  if (tabCode && tabAccount) {
+    tabCode.addEventListener('click', function () { switchTab(true); });
+    tabAccount.addEventListener('click', function () { switchTab(false); });
+  }
+
+  function showError(msg) {
+    var box = qs('#J-login-error');
+    if (!box) return;
+    box.style.display = 'block';
+    box.querySelector('span').textContent = msg;
+  }
+  function hideError() { var b = qs('#J-login-error'); if (b) b.style.display = 'none'; }
+
+  /* 登录提交 */
+  function submit() {
+    var user = qs('#J-userName'), pwd = qs('#J-password'), btn = qs('#J-login');
+    var name = user.value.trim(), pass = pwd.value;
+    hideError();
+    if (!name) { showError('请输入用户名/邮箱/手机号'); user.focus(); return; }
+    if (!pass) { showError('请输入密码'); pwd.focus(); return; }
+    btn.style.pointerEvents = 'none';
+    btn.textContent = '登录中…';
+    fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: name, password: pass })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (res.code !== 0 || !res.data || !res.data.token) {
+        throw new Error(res.msg || '用户名或密码输入错误');
+      }
+      localStorage.setItem('he_user', JSON.stringify(res.data.token));
+      if (res.data.user && res.data.user.he_name) {
+        localStorage.setItem('he_name', JSON.stringify(res.data.user.he_name));
+      }
+      location.href = sessionStorage.getItem('he_return') || '/index.html';
+    }).catch(function (err) {
+      showError(err.message || '登录失败，请稍后重试');
+      btn.style.pointerEvents = '';
+      btn.textContent = '立即登录';
+    });
+  }
+  var btn = qs('#J-login');
+  if (btn) btn.addEventListener('click', submit);
+  qsa('#J-userName,#J-password').forEach(function (el) {
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+  });
+})();
+</script>
+</body>
+</html>

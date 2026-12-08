@@ -1,5 +1,5 @@
 /* 何秦剑 | 24001010418 | 2026-12-03 | Codex GPT-6 */
-window.yuan_stations = [
+window.he_stations = [
     ["北京", "beijing", "bj"], ["北京南", "beijingnan", "bjn"], ["北京西", "beijingxi", "bjx"],
     ["北京北", "beijingbei", "bjb"], ["北京朝阳", "beijingchaoyang", "bjcy"], ["北京丰台", "beijingfengtai", "bjft"],
     ["上海", "shanghai", "sh"], ["上海虹桥", "shanghaihongqiao", "shhq"], ["上海南", "shanghainan", "shn"],

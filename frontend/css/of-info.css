@@ -1,0 +1,60 @@
+/* 何秦剑 | 24001010418 | 2026-12-07 | Doubao */
+/* 出行指南 / 须知规章 / 帮助中心正文页：按 12306 官网 gonggao 与 index/view 实测版式复刻
+   面包屑 50px；文章框 1150px 白底；标题 26px 居中；小节 24px 带蓝色竖条；正文 20px/40px */
+.he_inner .he_infoCrumb{height:50px;line-height:50px;font-size:12px;color:#666}
+.he_inner .he_infoCrumb a{color:#666}
+.he_inner .he_infoCrumb a:hover{color:#3b99fc}
+.he_inner .he_infoArticle{width:1150px;margin:21px auto 0;padding:0 40px 40px;background:#fff;border:1px solid #e1e1e1;box-sizing:border-box}
+.he_inner .he_infoTitle{font-size:26px;line-height:34px;font-weight:700;color:#333;text-align:center;margin:0 0 20px;padding:0}
+.he_inner .he_infoCont{padding:0}
+.he_inner .he_infoSub{position:relative;height:32px;line-height:32px;font-size:24px;font-weight:700;color:#333;margin:20px 0 0;padding-left:13px}
+.he_inner .he_infoSub::before{content:"";position:absolute;left:0;top:9px;width:3px;height:16px;background:#3b99fc}
+.he_inner .he_infoSubSub{font-size:16px;line-height:26px;font-weight:700;color:#333;margin:16px 0 0}
+.he_inner .he_infoPara{font-size:20px;line-height:40px;color:#333;margin:20px 0 0}
+.he_inner .he_infoPara.small{font-size:14px;line-height:24px}
+.he_inner .he_infoImgBox{margin:30px 0 0;text-align:center}
+.he_inner .he_infoImgBox img{display:inline-block;max-width:90%;height:auto}
+
+/* 规章条文 */
+.he_inner .he_infoRule{margin:14px 0 0;font-size:16px;line-height:30px;color:#333}
+.he_inner .he_infoRule p{margin:10px 0}
+.he_inner .he_infoRule .he_infoCh{font-size:18px;font-weight:700;margin:18px 0 6px}
+
+/* 真表格 */
+.he_inner .he_infoTable{width:100%;border-collapse:collapse;margin:18px 0 0;font-size:14px;line-height:22px}
+.he_inner .he_infoTable th,.he_inner .he_infoTable td{border:1px solid #dcdcdc;padding:8px 10px;color:#333;text-align:center}
+.he_inner .he_infoTable th{font-weight:700;background:#f5f8fc}
+.he_inner .he_infoTable td.l{text-align:left}
+
+/* 常见问题折叠 */
+.he_inner .he_infoFaq{border-bottom:1px solid #eee;padding:14px 0}
+.he_inner .he_infoFaq summary{font-weight:700;color:#333;font-size:16px;cursor:pointer;line-height:1.6}
+.he_inner .he_infoFaq p{margin:10px 0 0;color:#555;font-size:15px;line-height:1.9}
+.he_inner .he_infoFaq .he_faqQ{font-weight:700;color:#333}
+
+/* 帮助中心分类卡片 */
+.he_inner .he_helpGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.he_inner .he_helpCat{background:#fff;border:1px solid #e6e6e6;padding:16px 18px}
+.he_inner .he_helpCat h3{font-size:16px;color:#333;border-left:3px solid #3b99fc;padding-left:10px;margin:0 0 12px;line-height:1.4}
+.he_inner .he_helpCat ul{margin:0;padding:0;list-style:none}
+.he_inner .he_helpCat li{padding:6px 0}
+.he_inner .he_helpCat li a{font-size:13px;color:#555}
+.he_inner .he_helpCat li a:hover{color:#3b99fc}
+.he_inner .he_helpCat li a.he_helpLocked{color:#999;cursor:default}
+
+/* 动车组介绍图集 */
+.he_inner .he_trainGroup{margin:24px 0 0}
+.he_inner .he_trainGroup h4{font-size:17px;font-weight:700;color:#333;margin:0 0 12px}
+.he_inner .he_trainImgs{display:flex;flex-wrap:wrap;gap:16px}
+.he_inner .he_trainImgs figure{margin:0;width:320px}
+.he_inner .he_trainImgs img{width:100%;border:1px solid #eee}
+.he_inner .he_trainImgs figcaption{font-size:13px;color:#666;margin-top:6px;text-align:center}
+
+/* 银通卡图文 */
+.he_inner .he_cardImgs{display:flex;gap:20px;flex-wrap:wrap;margin:20px 0 0}
+.he_inner .he_cardImgs img{max-width:360px;border:1px solid #eee}
+
+@media (max-width:1200px){
+  .he_inner .he_infoArticle{width:100%}
+  .he_inner .he_helpGrid{grid-template-columns:repeat(2,1fr)}
+}

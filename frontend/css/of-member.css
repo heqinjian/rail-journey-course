@@ -1,0 +1,60 @@
+/* 何秦剑 | 24001010418 | 2026-12-07 | Doubao */
+/* 会员服务页（复刻 cx.12306.cn/tlcx/index.html，尺寸按官方实测） */
+.he_inner .he_ofSlide{position:relative;width:100%;height:340px;background:#1b4f8f center center/cover no-repeat}
+.he_inner .he_ofSlideWrap{position:relative;height:340px}
+.he_inner .he_ofJfNav{position:absolute;left:-5px;top:0;width:120px;height:340px;background:rgba(255,255,255,.3);list-style:none;margin:0;padding:0}
+.he_inner .he_ofJfItem{position:relative}
+.he_inner .he_ofJfTit{display:block;margin:0 25px;padding:10px 0 0;height:69px;color:#fff;text-align:center;font-size:14px;line-height:20px}
+.he_inner .he_ofJfTit:hover{color:#fff}
+.he_inner .he_ofJfTit span{display:block}
+.he_inner .he_ofJfIco{display:block;width:22px;height:22px;margin:0 auto 8px;background:url('/images/official/member/nav.png') no-repeat;background-size:44px 110px}
+.he_inner .he_iHygl{background-position:0 0}
+.he_inner .he_iJfzh{background-position:0 -22px}
+.he_inner .he_iJfdh{background-position:0 -44px}
+.he_inner .he_iHyzx{background-position:0 -66px}
+.he_inner .he_iBzzx{background-position:0 -88px}
+.he_inner .he_ofJfItem:hover .he_iHygl{background-position:-22px 0}
+.he_inner .he_ofJfItem:hover .he_iJfzh{background-position:-22px -22px}
+.he_inner .he_ofJfItem:hover .he_iJfdh{background-position:-22px -44px}
+.he_inner .he_ofJfItem:hover .he_iHyzx{background-position:-22px -66px}
+.he_inner .he_ofJfItem:hover .he_iBzzx{background-position:-22px -88px}
+.he_inner .he_ofJfSub{position:absolute;left:120px;top:0;background:url('/images/official/member/bg01.png') repeat-x rgba(255,255,255,.92);padding:0 15px;min-width:150px;display:none;box-shadow:0 2px 8px rgba(0,0,0,.15);height:68px;line-height:68px;white-space:nowrap}
+.he_inner .he_ofJfItem:hover .he_ofJfSub{display:block}
+.he_inner .he_ofJfSub a{color:#3b99fc;font-size:14px;margin-right:10px;line-height:68px;display:inline-block}
+.he_inner .he_ofJfSub a:hover{text-decoration:underline}
+.he_inner .he_ofSlideHd{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:0}
+.he_inner .he_ofSlideHd a{display:inline-block;width:14px;height:14px;margin:0 10px;background:#fff;opacity:.55;border-radius:50%}
+.he_inner .he_ofSlideHd a.is-on{opacity:1}
+.he_inner .he_ofWhite{background:#fff}
+.he_inner .he_ofService{width:1200px;margin:0 auto;padding:0 0 20px}
+.he_inner .he_ofServiceTit{height:40px;padding:20px 0;box-sizing:border-box}
+.he_inner .he_ofServiceCon ul{display:flex;list-style:none;margin:0;padding:0}
+.he_inner .he_ofServiceCon li{margin-right:96px;flex:0 0 228px}
+.he_inner .he_ofServiceCon li:last-child{margin-right:0}
+.he_inner .he_ofServiceCon a{display:block;width:228px;height:152px;padding:30px 0 0;background:#f5f5f5;border-radius:3px;text-align:center;color:#333;font-size:16px;box-sizing:border-box;transition:background .2s}
+.he_inner .he_ofServiceCon a:hover{background:#eef6ff}
+.he_inner .he_ofSvcIco{display:block;width:60px;height:60px;margin:0 auto 10px;background:url('/images/official/member/service.png') no-repeat;background-size:240px 120px}
+.he_inner .he_iCpyd{background-position:0 0}
+.he_inner .he_iJxhc{background-position:-60px 0}
+.he_inner .he_iDcfw{background-position:-120px 0}
+.he_inner .he_iWxfw{background-position:-180px 0}
+.he_inner .he_ofServiceCon a:hover .he_ofSvcIco{background-position-y:-60px}
+.he_inner .he_ofTxtBox{width:1200px;margin:0 auto;padding:0 0 40px;display:flex;justify-content:space-between;align-items:flex-start}
+.he_inner .he_ofGet{width:480px}
+.he_inner .he_ofAskCol{width:500px}
+.he_inner .he_ofTitIndex{position:relative;padding:20px 0;height:76px;box-sizing:border-box}
+.he_inner .he_ofTitIndex a{font-size:18px;color:#333;line-height:20px;display:inline-block}
+.he_inner .he_ofTitIndex a:hover{color:#3b99fc}
+.he_inner .he_ofTitIndex i{display:block;width:40px;height:2px;margin-top:10px;background:#ca7c18}
+.he_inner .he_ofMore{position:absolute;right:0;top:26px;font-size:12px!important;color:#666!important}
+.he_inner .he_ofTipTit{font-size:16px;color:#333;margin:6px 0 0}
+.he_inner .he_ofTipTit i{display:block;width:40px;height:2px;margin-top:6px;background:#3b99fc}
+.he_inner .he_ofAskHead{font-size:18px;color:#333;margin:6px 0 12px}
+.he_inner .he_ofGetList .he_ofAsk{margin-top:8px}
+.he_inner .he_ofAsk{list-style:none;margin:0;padding:0}
+.he_inner .he_ofAsk li{margin-bottom:7px}
+.he_inner .he_ofAsk a{display:block;height:41px;line-height:40px;padding:0 60px 0 10px;background:#f5f5f5;color:#333;font-size:14px;position:relative;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.he_inner .he_ofAsk a:hover{background:#eaeaea}
+.he_inner .he_ofHelp{position:absolute;right:14px;top:12px;width:16px;height:16px;background:url('/images/official/member/help.png') no-repeat;background-size:16px 16px}
+.he_inner .he_ofTxtBox .he_ofAskCol .he_ofTitIndex{padding-bottom:6px;height:auto}
+.he_inner .he_ofTxtBox .he_ofAskCol .he_ofTitIndex i{position:absolute;left:0;top:47px}

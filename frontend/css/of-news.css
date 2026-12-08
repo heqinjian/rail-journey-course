@@ -1,0 +1,43 @@
+/* 何秦剑 | 24001010418 | 2026-12-07 | Doubao */
+/* 公告 / 最新动态栏目（复刻 mormhweb/zxdt/index_zxdt.html 及正文页）
+   列表：左栏栏目导航 + 右栏标题/日期列表 + 分页；正文：居中标题 + 日期 + TRS_Editor 排版 */
+
+.he_inner .he_newsWrap{width:1150px;margin:0 auto;padding:0 0 50px}
+
+/* 面包屑：沿用查询栏目样式口径 */
+.he_inner .he_qCrumb{height:50px;line-height:50px;font-size:12px;color:#666}
+.he_inner .he_qCrumb a{color:#666}
+.he_inner .he_qCrumb a:hover{color:#3b99fc}
+.he_inner .he_qCrumb .sep{margin:0 6px;color:#999}
+
+/* ===== 列表 ===== */
+.he_inner .he_newsPanel{background:#fff;border:1px solid #e1e1e1;padding:22px 26px}
+.he_inner .he_newsList{margin:0;padding:0;list-style:none}
+.he_inner .he_newsList li{display:flex;align-items:baseline;padding:11px 4px;border-bottom:1px dashed #d9d9d9;font-size:14px}
+.he_inner .he_newsList a{color:#3b99fc;text-decoration:none;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.he_inner .he_newsList a:hover{color:#CC0000;text-decoration:underline}
+.he_inner .he_newsHot{flex:0 0 auto;margin:0 8px;color:#e4393c;font-weight:700;font-size:11px}
+.he_inner .he_newsDate{flex:0 0 auto;color:#999;font-size:12px;margin-left:10px}
+.he_inner .he_newsPager{margin-top:20px;padding:14px 0;text-align:center;font-size:13px;color:#666}
+.he_inner .he_newsPager a{color:#3b99fc;margin:0 6px}
+.he_inner .he_newsPager select{height:26px;border:1px solid #d9d9d9;padding:0 4px;margin:0 4px}
+
+/* ===== 正文 ===== */
+.he_inner .he_newsTitle{text-align:center;font-size:20px;font-weight:700;color:#333;margin:18px 0 10px}
+.he_inner .he_newsMeta{text-align:center;font-size:12px;color:#999;padding-bottom:16px;border-bottom:1px solid #eee}
+.he_inner .he_newsBody{padding:22px 10px 10px;font-size:15px;line-height:30px;color:#444}
+.he_inner .he_newsBody p{margin:0 0 12px;text-align:justify}
+.he_inner .he_newsDocTitle{font-size:16px;font-weight:700;color:#2d66a5;text-align:center;margin:10px 0 18px;line-height:1.6}
+.he_inner .he_newsSign{text-align:right;margin:16px 0}
+.he_inner .he_newsSec{font-size:16px;font-weight:700;text-align:center;margin:22px 0 14px}
+.he_inner .he_newsSub{font-size:15px;font-weight:700;margin:18px 0 10px}
+.he_inner .he_newsFigure{text-align:center;margin:18px 0}
+.he_inner .he_newsFigure img{max-width:620px;width:100%;border:1px solid #eee}
+.he_inner .he_newsFigure p{font-size:12px;color:#999;margin-top:8px}
+.he_inner .he_newsMsg{font-size:14px;color:#666;line-height:28px;padding:30px 10px}
+.he_inner .he_newsBack{color:#3b99fc;text-decoration:underline}
+
+@media (max-width:640px){
+  .he_inner .he_newsWrap{max-width:100%}
+  .he_inner .he_newsPanel{padding:14px}
+}

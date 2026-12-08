@@ -1,0 +1,35 @@
+/* 何秦剑 | 24001010418 | 2026-12-07 | Doubao */
+/* 计次·定期票：区间查询条 + 产品卡网格 + 购买须知（按官方产品体系重建，价格为演示测算） */
+.he_inner .he_commuterWrap{width:1190px;margin:0 auto}
+.he_inner .he_commuterQuery{background:#fff;border:1px solid #e6e6e6;padding:18px 20px;margin:14px 0}
+.he_inner .he_commuterQuery .he_fields{align-items:flex-end}
+.he_inner .he_commuterQuery label{flex:1 1 160px}
+.he_inner .he_commuterQuery label span{display:block;font-size:13px;color:#666;margin-bottom:6px}
+.he_inner .he_commuterQuery input,.he_inner .he_commuterQuery select{width:100%;height:34px;border:1px solid #d9d9d9;border-radius:2px;padding:0 10px;font-size:14px;color:#333;box-sizing:border-box}
+.he_inner .he_commuterSwap{border:1px solid #9fcdfd;background:#fff;color:#3b99fc;border-radius:2px;width:34px;height:34px;flex:0 0 34px}
+.he_inner .he_commuterTip{margin-top:10px;font-size:12px;color:#999}
+.he_inner .he_commuterGroup{margin:18px 0 0}
+.he_inner .he_commuterGroupTit{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:#333;margin:0 0 12px}
+.he_inner .he_commuterGroupTit:before{content:"";width:3px;height:16px;background:#3b99fc}
+.he_inner .he_commuterGroupTit small{font-size:12px;font-weight:400;color:#999}
+.he_inner .he_commuterGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.he_inner .he_commuterCard{border:1px solid #e6e6e6;background:#fff;padding:16px;display:flex;flex-direction:column;gap:8px}
+.he_inner .he_commuterCard.is-active{border-color:#3b99fc;box-shadow:0 0 0 1px #3b99fc inset}
+.he_inner .he_commuterName{font-size:16px;font-weight:700;color:#333}
+.he_inner .he_commuterMeta{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:13px;color:#666}
+.he_inner .he_commuterMeta b{color:#333;font-weight:400}
+.he_inner .he_commuterDiscount{font-size:12px;color:#3b99fc}
+.he_inner .he_commuterPrice{font-size:20px;font-weight:700;color:#f60}
+.he_inner .he_commuterPrice small{font-size:12px;color:#999;font-weight:400}
+.he_inner .he_commuterBuy{margin-top:auto;width:100%}
+.he_inner .he_commuterRules{background:#fff;border:1px solid #e6e6e6;padding:18px 20px;margin:18px 0 40px}
+.he_inner .he_commuterRules h2{font-size:16px;margin:0 0 12px;padding-left:10px;border-left:3px solid #3b99fc;line-height:1.4}
+.he_inner .he_commuterRules ul{margin:0;padding-left:20px}
+.he_inner .he_commuterRules li{font-size:14px;line-height:26px;color:#333}
+.he_inner .he_commuterSrc{margin-top:12px;font-size:12px;color:#999;line-height:20px}
+@media (max-width:1200px){
+  .he_inner .he_commuterGrid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .he_inner .he_commuterGrid{grid-template-columns:repeat(2,1fr)}
+}

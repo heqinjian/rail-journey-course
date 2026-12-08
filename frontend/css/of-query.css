@@ -1,0 +1,79 @@
+/* 何秦剑 | 24001010418 | 2026-12-07 | Doubao */
+/* 信息查询栏目（复刻 www.12306.cn/index/view/infos/* 与 train-query-status）
+   版式按官网实测：1150px 白底文章框 + 面包屑「当前位置：信息查询 > …」+ 查询表单/名录 */
+
+.he_inner .he_qWrap{width:1150px;margin:0 auto;padding:0 0 50px}
+
+/* ===== 面包屑（官网 .breadcrumb，12px 灰字） ===== */
+.he_inner .he_qCrumb{height:50px;line-height:50px;font-size:12px;color:#666}
+.he_inner .he_qCrumb a{color:#666}
+.he_inner .he_qCrumb a:hover{color:#3b99fc}
+.he_inner .he_qCrumb .sep{margin:0 6px;color:#999}
+.he_inner .he_qCrumb .active{color:#666}
+
+/* ===== 通用白底面板 ===== */
+.he_inner .he_qPanel{background:#fff;border:1px solid #e1e1e1;box-sizing:border-box}
+
+/* 起售时间：官网蓝色标题条 + 浅灰表单区 */
+.he_inner .he_qPanelHead{height:46px;line-height:46px;background:#3b99fc;color:#fff;font-size:16px;font-weight:700;padding:0 20px}
+.he_inner .he_qSearch{padding:26px 20px;background:#f7f7f7}
+.he_inner .he_qSearchList{display:flex;align-items:center;flex-wrap:wrap;gap:22px;margin:0;padding:0;list-style:none}
+.he_inner .he_qField{display:flex;align-items:center;gap:10px}
+.he_inner .he_qLabel{font-size:14px;color:#333;white-space:nowrap}
+.he_inner .he_qLabel .required{color:#e4393c;margin-right:2px}
+.he_inner .he_qInput{width:190px;height:34px;padding:0 10px;border:1px solid #d9d9d9;background:#fff;font-size:14px;color:#333;box-sizing:border-box}
+.he_inner .he_qInput::placeholder{color:#bbb}
+.he_inner .he_qBtn{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 26px;border:0;border-radius:2px;background:#ff7f00;color:#fff;font-size:14px;cursor:pointer;white-space:nowrap}
+.he_inner .he_qBtn:hover{background:#e86f00}
+.he_inner .he_qDivider{border-top:1px dashed #d9d9d9;margin:22px 20px 0}
+
+/* 表单页（列车状态 / 检票口）：整框浅灰表单区，无蓝色标题条 */
+.he_inner .he_qFormBox{padding:24px 20px;background:#f7f7f7}
+.he_inner .he_qFormBox .he_qSearchList{gap:20px}
+
+/* ===== 客服电话名录（官网 .service-contact-box 三列卡片） ===== */
+.he_inner .he_qPhoneTitle{text-align:center;font-size:20px;font-weight:700;color:#333;padding:26px 0 24px;margin:0}
+.he_inner .he_qPhoneGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 20px 30px}
+.he_inner .he_qPhoneCard{border:1px solid #e1e1e1;padding:18px 18px 16px}
+.he_inner .he_qPhoneCard h3{font-size:15px;font-weight:400;color:#3b99fc;margin:0 0 12px}
+.he_inner .he_qPhoneCard .he_qPhoneLine{font-size:14px;color:#333;line-height:24px}
+.he_inner .he_qPhoneCard .he_qPhoneLine i{display:inline-block;width:15px;margin-right:6px;color:#999;font-style:normal}
+.he_inner .he_qPhoneCard .he_qPhoneLine + .he_qPhoneLine{margin-top:4px}
+
+/* ===== 交通查询（官网地图面板 + 左上路线浮层） ===== */
+.he_inner .he_qMapPanel{position:relative;height:800px;background:#fcf9f2;border:1px solid #e1e1e1;overflow:hidden}
+.he_inner .he_qMapCanvas{position:absolute;inset:0;background:linear-gradient(135deg,#eef4e8 0%,#e9f1f6 45%,#f3ece0 100%)}
+.he_inner .he_qMapCopyright{position:absolute;left:12px;bottom:8px;font-size:11px;color:#999}
+.he_inner .he_qRouteBox{position:absolute;left:20px;top:20px;width:300px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.he_inner .he_qRouteTabs{display:flex;border-bottom:1px solid #eee}
+.he_inner .he_qRouteTabs li{flex:1;list-style:none}
+.he_inner .he_qRouteTabs a{display:block;text-align:center;height:40px;line-height:40px;font-size:14px;color:#333}
+.he_inner .he_qRouteTabs li.active a{color:#3b99fc;border-bottom:2px solid #3b99fc}
+.he_inner .he_qRouteBody{padding:14px 14px 16px}
+.he_inner .he_qRouteItem{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.he_inner .he_qRouteItem label{flex:0 0 56px;font-size:13px;color:#666}
+.he_inner .he_qRouteItem .he_qInput{flex:1;width:auto}
+.he_inner .he_qRouteSwap{flex:0 0 24px;text-align:center;color:#ff7f00;cursor:pointer}
+.he_inner .he_qRouteBtn{width:100%;height:38px;border:0;border-radius:2px;background:#ff7f00;color:#fff;font-size:14px;cursor:pointer}
+.he_inner .he_qRouteBtn:hover{background:#e86f00}
+.he_inner .he_qRouteFilter{display:flex;gap:6px;margin-top:14px}
+.he_inner .he_qRouteFilter span{font-size:12px;color:#666;border:1px solid #eee;padding:3px 10px;border-radius:2px}
+
+/* ===== 查询结果（本地演示数据，沿用官网结果卡片风格） ===== */
+.he_inner .he_qResult{margin:18px 20px 0}
+.he_inner .he_qResultCard{border:1px solid #e6e6e6;padding:16px 18px;margin-bottom:12px}
+.he_inner .he_qResultCard h3{font-size:15px;color:#333;margin:0 0 12px}
+.he_inner .he_qKv{width:100%;border-collapse:collapse}
+.he_inner .he_qKv td{padding:8px 10px;border:1px solid #eee;font-size:13px;color:#666}
+.he_inner .he_qKv td:first-child{background:#fafafa;color:#999;width:130px}
+.he_inner .he_qResultMsg{font-size:13px;color:#999;padding:14px 0}
+.he_inner .he_qNote{font-size:12px;color:#999;margin-top:10px}
+
+/* 小屏兜底：名录两列/单列 */
+@media (max-width:1000px){
+  .he_inner .he_qPhoneGrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .he_inner .he_qPhoneGrid{grid-template-columns:1fr}
+  .he_inner .he_qWrap{max-width:100%}
+}

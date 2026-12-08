@@ -1,0 +1,15 @@
+/* 何秦剑 | 24001010418 | 2026-12-07 | Doubao */
+/* 站车服务通用版式：面包屑 + 白底文章框（按 www.12306.cn/index/view/station 实测） */
+.he_inner .he_ofCrumb{height:50px;line-height:50px;font-size:12px;color:#666}
+.he_inner .he_ofCrumb a{color:#666}
+.he_inner .he_ofCrumb a:hover{color:#3b99fc}
+.he_inner .he_ofCrumb span{color:#666}
+.he_inner .he_ofArticle{width:1150px;margin:21px auto 0;padding:0 40px 40px;background:#fff;border:1px solid #e1e1e1;box-sizing:border-box}
+.he_inner .he_ofArtTitle{font-size:26px;line-height:34px;font-weight:700;color:#333;text-align:center;margin:0 0 20px;padding:0}
+.he_inner .he_ofCont{padding:0 0 20px}
+.he_inner .he_ofSubTit{position:relative;height:32px;line-height:32px;font-size:24px;font-weight:700;color:#333;margin:20px 0 0;padding-left:13px}
+.he_inner .he_ofSubTit::before{content:"";position:absolute;left:0;top:9px;width:3px;height:16px;background:#3b99fc}
+.he_inner .he_ofPara{font-size:20px;line-height:40px;color:#333;margin:20px 0 0}
+.he_inner .he_ofImgBox{margin:30px 0 0;text-align:center}
+.he_inner .he_ofImgBox img{display:inline-block;max-width:90%;height:auto}
+.he_inner .he_ofImgBox.left{text-align:left}

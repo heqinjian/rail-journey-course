@@ -1,0 +1,94 @@
+/* 何秦剑 | 24001010418 | 2026-12-03 | Codex GPT-6 */
+/* 官方样式补充：轮播、站点联想、日历、提示与首页修正 */
+
+/* 轮播：同一时刻只显示一张 */
+.fullSlide .bd ul { position: relative; height: 450px; overflow: hidden; }
+.fullSlide .bd li { display: none; width: 100%; }
+.fullSlide .bd li.on { display: block; }
+.fullSlide .hd li { text-indent: -9999px; }
+
+/* 铁路旅游双行卡片高度自适应与标题 */
+.service-lg-list { height: auto; }
+.service-lg li { margin-bottom: 10px; }
+.service-lg > .section-hd {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 26px 0 14px; clear: both;
+}
+.service-lg .section-tit {
+  font-size: 20px; font-weight: 400; color: #333;
+  border-left: 4px solid #3b99fc; padding-left: 10px; line-height: 1.2;
+}
+.service-lg .section-hd .more { font-size: 13px; color: #999; }
+.service-lg .section-hd .more:hover { color: #3b99fc; }
+
+/* 查询面板默认只显示激活项 */
+.search-main-item { display: none; }
+.search-main-item:first-child { display: block; }
+.search-main-tab .search-tab-item { display: none; }
+.search-index .search-history { display: block; }
+#search-history .search-history-btn a { color: #999; font-size: 12px; }
+#search-history .search-history-btn a:hover { color: #3b99fc; }
+
+/* 站点联想 */
+.input-box { position: relative; }
+.he_stationDrop {
+  position: absolute; left: 0; top: 100%; z-index: 1000;
+  width: 100%; max-height: 264px; overflow-y: auto;
+  background: #fff; border: 1px solid #dcdcdc; box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  display: none; padding: 0; margin: 0; list-style: none; box-sizing: border-box;
+}
+.he_stationDrop li { padding: 0 10px; line-height: 28px; cursor: pointer; }
+.he_stationDrop li a { display: flex; justify-content: space-between; color: #333; text-decoration: none; }
+.he_stationDrop li:hover, .he_stationDrop li.active { background: #3b99fc; }
+.he_stationDrop li:hover a, .he_stationDrop li.active a { color: #fff; }
+.he_stationPy { color: #999; font-size: 12px; margin-left: 12px; }
+.he_stationDrop li:hover .he_stationPy { color: #eaf4ff; }
+
+/* 日期选择器 */
+.he_datepicker {
+  display: none; position: absolute; z-index: 1200; width: 260px;
+  background: #fff; border: 1px solid #d8d8d8; box-shadow: 0 4px 14px rgba(0,0,0,.16);
+  font-size: 13px; color: #333; padding: 8px 10px 10px;
+}
+.he_datepicker .dp-hd { display: flex; align-items: center; justify-content: space-between; height: 30px; }
+.he_datepicker .dp-title { font-weight: 700; }
+.he_datepicker .dp-nav { cursor: pointer; font-size: 20px; color: #3b99fc; padding: 0 8px; }
+.he_datepicker .dp-nav.disabled { color: #ccc; cursor: not-allowed; }
+.he_datepicker .dp-week, .he_datepicker .dp-days { display: grid; grid-template-columns: repeat(7, 1fr); }
+.he_datepicker .dp-week span { text-align: center; color: #999; line-height: 26px; }
+.he_datepicker .dp-day { text-align: center; line-height: 30px; cursor: pointer; border-radius: 3px; margin: 1px; }
+.he_datepicker .dp-day.empty { cursor: default; }
+.he_datepicker .dp-day.today { color: #3b99fc; font-weight: 700; }
+.he_datepicker .dp-day.on { background: #3b99fc; color: #fff; }
+.he_datepicker .dp-day.disabled { color: #ccc; cursor: not-allowed; }
+
+/* 复选框与单选框选中态 */
+.check-list li { cursor: pointer; }
+.check-list li i {
+  display: inline-block; width: 14px; height: 14px; margin-right: 4px;
+  border: 1px solid #c9c9c9; background: #fff; vertical-align: -2px;
+}
+.check-list li.checked i { background: #3b99fc url('../images/check.png') center/11px no-repeat; border-color: #3b99fc; }
+.radio-list li { cursor: pointer; }
+.radio-list li.checked i { border-color: #3b99fc; background: #3b99fc; }
+
+/* 大字与敬老显示 */
+.he_access { font-size: 17px; }
+.he_elderly { font-size: 18px; }
+
+/* 轻提示 */
+.he_toast {
+  position: fixed; left: 50%; top: 42%; transform: translateX(-50%);
+  background: rgba(0,0,0,.78); color: #fff; padding: 10px 18px; border-radius: 4px;
+  font-size: 14px; z-index: 3000; opacity: 0; pointer-events: none; transition: opacity .2s; max-width: 70%;
+}
+.he_toast.show { opacity: 1; }
+
+/* 弹层 */
+.he_mask { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 2600; display: flex; align-items: center; justify-content: center; }
+.he_popup { width: 420px; background: #fff; border-radius: 4px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+.he_popup h3 { margin: 0; padding: 14px 20px; font-size: 16px; color: #333; border-bottom: 1px solid #eee; }
+.he_popupBd { padding: 16px 20px; font-size: 14px; color: #555; line-height: 1.9; }
+.he_popupBd p { margin: 0; }
+.he_popupFt { padding: 0 20px 16px; text-align: right; }
+.he_popupFt .btn { display: inline-block; width: 88px; text-align: center; }
