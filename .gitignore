@@ -7,3 +7,7 @@ node_modules/
 *.mp4
 evidence/
 /24001010418-*.sql
+server.out.log
+server.err.log
+docs/
+tools/
