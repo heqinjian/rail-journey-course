@@ -2,7 +2,7 @@
 
 2026-12-03，何秦剑，24001010418，Codex GPT-6。
 
-MySQL 8 与 utf8mb4。配置 backend/.env 后执行 npm run db:init，可按下列 SQL 创建表并插入测试数据。车站一对多车次，旅客和车次一对多订单，公告为独立实体。历史订单处于已取消状态。用户通过注册创建账号，管理员需要邀请码。重复初始化保留既有记录。
+MySQL 8 与 utf8mb4。配置 backend/.env 后执行 npm run db:init，可按下列 SQL 创建表并插入测试数据。车站一对多车次，旅客和车次一对多订单，公告为独立实体。历史订单处于已取消状态。用户通过注册创建账号，管理员需要邀请码。重复初始化保留既有记录。六张表：he_stations、he_trains、he_notices、he_users、he_orders、he_dining_orders。
 
 字段说明：
 
@@ -33,8 +33,16 @@ MySQL 8 与 utf8mb4。配置 backend/.env 后执行 npm run db:init，可按下�
 |he_orders|he_active|TINYINT|非空，默认 1|1 有效，0 已取消|
 |he_orders|he_price|DECIMAL(8,2)|非空|下单时票价|
 |he_orders|he_snapshot|VARCHAR(220)|非空|车次与行程快照|
+|he_dining_orders|he_id|INT|主键，自增|餐饮订单编号|
+|he_dining_orders|he_user|INT|非空，外键指向 he_users.he_id|下单用户|
+|he_dining_orders|he_date|DATE|非空，联合索引|乘车日期|
+|he_dining_orders|he_train|VARCHAR(12)|非空|车次号|
+|he_dining_orders|he_from / he_to|VARCHAR(50)|非空|上车站与到达站|
+|he_dining_orders|he_items|VARCHAR(1200)|非空|餐食明细 JSON，含名称、单价、数量|
+|he_dining_orders|he_total|DECIMAL(8,2)|非空|服务端按单价乘数量合计的金额|
+|he_dining_orders|he_created|DATETIME|非空，默认当前时间|下单时间|
 
-索引包括五张表的主键、车站名与车次号唯一索引、用户名唯一索引，以及订单表 (he_train, he_date, he_active) 联合索引，用于按日核算余票。
+索引包括六张表的主键、车站名与车次号唯一索引、用户名唯一索引，订单表 (he_train, he_date, he_active) 联合索引用于按日核算余票，餐饮订单表 (he_user, he_date) 联合索引用于按用户与日期取单。
 
 ```sql
 -- 何秦剑 | 24001010418 | 2026-12-03 | Codex GPT-6
@@ -66,6 +74,14 @@ CREATE TABLE IF NOT EXISTS he_orders (
  he_price DECIMAL(8,2) NOT NULL, he_snapshot VARCHAR(220) NOT NULL,
  FOREIGN KEY (he_user) REFERENCES he_users(he_id),
  FOREIGN KEY (he_train) REFERENCES he_trains(he_id), INDEX (he_train,he_date,he_active)
+);
+CREATE TABLE IF NOT EXISTS he_dining_orders (
+ he_id INT AUTO_INCREMENT PRIMARY KEY, he_user INT NOT NULL,
+ he_date DATE NOT NULL, he_train VARCHAR(12) NOT NULL,
+ he_from VARCHAR(50) NOT NULL, he_to VARCHAR(50) NOT NULL,
+ he_items VARCHAR(1200) NOT NULL, he_total DECIMAL(8,2) NOT NULL,
+ he_created DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (he_user) REFERENCES he_users(he_id), INDEX (he_user,he_date)
 );
 INSERT IGNORE INTO he_stations VALUES
  (1,'北京南','北京','beijingnan'),(2,'上海虹桥','上海','shanghaihongqiao'),
@@ -125,3 +141,5 @@ SELECT u.he_id,t.he_id,'2025-10-08',0,t.he_price,CONCAT(t.he_number,' · 历史�
 维护记录：2026-12-03 登录/注册页重构，注册表单的证件与手机号仅做前端校验，数据库仍只保存用户名、姓名与密码。
 
 维护记录：2026-12-07 五张表及全部字段由 yuan_ 前缀改名为 he_ 前缀，表结构与测试数据行数未变。
+
+维护记录：2026-12-12 新增第六张表 he_dining_orders 保存餐饮预订，字段 he_user、he_date、he_train、he_from、he_to、he_items、he_total、he_created；金额与数量由后端校验后重算，前端传入的 total 不入库；he_items 存 JSON 文本，读取时解析为数组。其余五表结构与种子数据未变。
