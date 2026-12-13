@@ -86,6 +86,7 @@
     if (href.indexOf('view/index') === 0) return '/profile.html';
     if (href.indexOf('czyd') === 0) return '/service.html?type=station';
     if (href.indexOf('zcfc') === 0) return '/service.html?type=scenery';
+    if (href.indexOf('assistant') === 0) return '/assistant.html';
     if (href.indexOf('queryDishonest') === 0) return '/credit.html';
     if (href.indexOf('zxdt/') === 0) return '/notice.html';
     if (href.indexOf('queryTrainInfo') === 0) return '/query.html?type=timetable';
