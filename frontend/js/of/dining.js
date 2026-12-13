@@ -99,6 +99,8 @@
       const he_train = L.el('#he_dingTrain', he_root).value.trim();
       const he_from = L.el('#he_dingFrom', he_root).value.trim();
       const he_to = L.el('#he_dingTo', he_root).value.trim();
+      if (!/^[GDC]\d{1,4}$/i.test(he_train)) return L.toast('请填写正确的车次号，例如 G1');
+      if (!he_from || !he_to) return L.toast('请填写乘车站与到达站');
       const he_payload = {
         date: he_date,
         train: he_train,
@@ -108,15 +110,19 @@
         total: he_cart.reduce((he_sum, he_c) => he_sum + he_c.price * he_c.qty, 0)
       };
       try {
-        await L.api('/dining/orders', 'POST', he_payload);
-        he_dialogOk();
+        const he_data = await L.api('/dining/orders', 'POST', he_payload);
+        he_dialogOk(he_data);
       } catch (he_err) {
         L.toast((he_err && he_err.message) || '下单失败，请稍后重试');
       }
     };
 
-    const he_dialogOk = () => {
-      L.dialog('预订成功', ['餐食将在乘车当日配送至座位。', '本次为课程演示订单，不产生实际支付。'], () => { he_cart = []; he_renderCart(); });
+    const he_dialogOk = he_data => {
+      L.dialog('预订成功', [
+        '订单号：' + (he_data && he_data.id ? 'D' + he_data.id : '已生成'),
+        '餐食 ' + (he_data?.count || 0) + ' 份，合计 ' + he_money(he_data?.total || 0) + ' 元。',
+        '餐食将在乘车当日配送至座位，本次为课程演示订单，不产生实际支付。'
+      ], () => { he_cart = []; he_renderCart(); });
     };
 
     he_root.innerHTML = `
