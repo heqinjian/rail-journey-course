@@ -105,7 +105,8 @@ const he_navGroups = [
       ['重点旅客预约', '/service.html?type=special'], ['遗失物品查找', '/service.html?type=lost'],
       ['接送站服务', '/service.html?type=pickup'], ['约车服务', '/service.html?type=car'],
       ['便民托运', '/service.html?type=luggage'], ['车站引导', '/service.html?type=station'],
-      ['动车组介绍', '/info.html?type=trainIntro'], ['站车风采', '/service.html?type=scenery']
+      ['动车组介绍', '/info.html?type=trainIntro'], ['站车风采', '/service.html?type=scenery'],
+      ['行程助手', '/assistant.html']
     ]
   },
   {
