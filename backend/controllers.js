@@ -190,20 +190,68 @@ he_api.delete('/admin/:entity/:id', he_auth, he_admin, async (he_req, he_res) =>
   he_require(he_result.affectedRows, '记录不存在', 404);
   he_success(he_res, null);
 });
+he_api.post('/dining/orders', he_auth, async (he_req, he_res) => {
+  const he_day = he_date(he_req.body.date);
+  he_require(he_day >= he_today(), '乘车日期已经过去');
+  const he_train = he_text(he_req.body.train, 12).toUpperCase();
+  he_require(/^[GDC]\d{1,4}$/.test(he_train), '请填写正确的车次号，例如 G1');
+  const he_from = he_text(he_req.body.from, 50);
+  const he_to = he_text(he_req.body.to, 50);
+  he_require(he_from && he_to, '请填写上车站与到达站');
+  const he_items = Array.isArray(he_req.body.items) ? he_req.body.items.slice(0, 12) : [];
+  he_require(he_items.length, '请先选择餐食');
+  const he_clean = he_items.map(he_item => {
+    const he_name = he_text(he_item && he_item.name, 40);
+    const he_price = Number(he_item && he_item.price);
+    const he_qty = Number(he_item && he_item.qty);
+    he_require(he_name, '餐食名称不完整');
+    he_require(Number.isFinite(he_price) && he_price >= 0 && he_price < 10000, '餐食价格不合法');
+    he_require(Number.isInteger(he_qty) && he_qty > 0 && he_qty <= 20, '餐食数量不合法');
+    return { id: he_text(String(he_item.id ?? ''), 20), name: he_name, price: Number(he_price.toFixed(2)), qty: he_qty };
+  });
+  const he_total = Number(he_clean.reduce((he_sum, he_item) => he_sum + he_item.price * he_item.qty, 0).toFixed(2));
+  he_require(he_total > 0, '餐食金额不合法');
+  const he_result = await he_query('INSERT INTO he_dining_orders (he_user,he_date,he_train,he_from,he_to,he_items,he_total) VALUES (?,?,?,?,?,?,?)',
+    [he_req.he_user.he_id, he_day, he_train, he_from, he_to, JSON.stringify(he_clean), he_total]);
+  he_success(he_res, { id: he_result.insertId, total: he_total, count: he_clean.reduce((he_sum, he_item) => he_sum + he_item.qty, 0) });
+});
+he_api.get('/dining/orders', he_auth, async (he_req, he_res) => {
+  const he_rows = await he_query("SELECT *,DATE_FORMAT(he_date,'%Y-%m-%d') AS he_day FROM he_dining_orders WHERE he_user=? ORDER BY he_id DESC", [he_req.he_user.he_id]);
+  he_success(he_res, he_rows.map(he_row => ({ ...he_row, he_items: (() => { try { return JSON.parse(he_row.he_items); } catch { return []; } })() })));
+});
+function he_llmText(he_json, he_style) {
+  if (he_style === 'responses') {
+    const he_message = (he_json.output || []).find(he_item => he_item.type === 'message');
+    if (!he_message) return '';
+    return (he_message.content || []).filter(he_part => he_part.type === 'output_text').map(he_part => he_part.text).join('').trim();
+  }
+  return he_json.choices?.[0]?.message?.content?.trim() || '';
+}
+async function he_llmReply(he_question) {
+  const he_style = String(process.env.LLM_API_STYLE || 'responses').toLowerCase();
+  const he_base = (process.env.LLM_BASE_URL || 'https://ark.cn-beijing.volces.com/api/v3').replace(/\/$/, '');
+  const he_model = process.env.LLM_MODEL || 'deepseek-v4-1-flash-economy-261017';
+  const he_system = '你是课程铁路行程规划助手。使用简洁中文给出行程建议。不得编造实时余票、时刻或票价，提醒用户通过车次查询核验。';
+  const he_body = he_style === 'responses'
+    ? { model: he_model, instructions: he_system, max_output_tokens: 600,
+        input: [{ role: 'user', content: [{ type: 'input_text', text: he_question }] }] }
+    : { model: he_model, max_tokens: 450, messages: [
+        { role: 'system', content: he_system }, { role: 'user', content: he_question }] };
+  const he_reply = await fetch(he_base + (he_style === 'responses' ? '/responses' : '/chat/completions'), {
+    method: 'POST', signal: AbortSignal.timeout(45000),
+    headers: { Authorization: 'Bearer ' + process.env.LLM_API_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(he_body)
+  }).catch(() => null);
+  he_require(he_reply?.ok, '模型暂不可用，请稍后重试', 502);
+  const he_json = await he_reply.json().catch(() => null);
+  he_require(he_json, '模型返回内容无法解析', 502);
+  return he_llmText(he_json, he_style);
+}
 he_api.post('/assistant', async (he_req, he_res) => {
   const he_question = he_text(he_req.body.question, 500);
   he_require(he_question, '请输入你的出行问题');
   he_require(process.env.LLM_API_KEY, '行程助手尚未配置模型。可以先使用车次查询和出行指南。', 503);
-  const he_reply = await fetch((process.env.LLM_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/,'') + '/chat/completions', {
-    method: 'POST', signal: AbortSignal.timeout(25000),
-    headers: { Authorization: 'Bearer ' + process.env.LLM_API_KEY, 'Content-Type':'application/json' },
-    body: JSON.stringify({ model: process.env.LLM_MODEL || 'gpt-4.1-mini', max_tokens: 450, messages: [
-      { role:'system', content:'你是课程铁路行程规划助手。使用简洁中文给出行程建议。不得编造实时余票、时刻或票价，提醒用户通过车次查询核验。' },
-      { role:'user', content:he_question }
-    ] })
-  }).catch(() => null);
-  he_require(he_reply?.ok, '模型暂不可用，请稍后重试', 502);
-  const he_answer = (await he_reply.json()).choices?.[0]?.message?.content;
+  const he_answer = await he_llmReply(he_question);
   he_require(he_answer, '模型未返回行程建议', 502);
   he_success(he_res, { answer: he_answer });
 });
