@@ -28,6 +28,14 @@ CREATE TABLE IF NOT EXISTS he_orders (
  FOREIGN KEY (he_user) REFERENCES he_users(he_id),
  FOREIGN KEY (he_train) REFERENCES he_trains(he_id), INDEX (he_train,he_date,he_active)
 );
+CREATE TABLE IF NOT EXISTS he_dining_orders (
+ he_id INT AUTO_INCREMENT PRIMARY KEY, he_user INT NOT NULL,
+ he_date DATE NOT NULL, he_train VARCHAR(12) NOT NULL,
+ he_from VARCHAR(50) NOT NULL, he_to VARCHAR(50) NOT NULL,
+ he_items VARCHAR(1200) NOT NULL, he_total DECIMAL(8,2) NOT NULL,
+ he_created DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (he_user) REFERENCES he_users(he_id), INDEX (he_user,he_date)
+);
 INSERT IGNORE INTO he_stations VALUES
  (1,'北京南','北京','beijingnan'),(2,'上海虹桥','上海','shanghaihongqiao'),
  (3,'大连北','大连','dalianbei'),(4,'沈阳北','沈阳','shenyangbei'),
