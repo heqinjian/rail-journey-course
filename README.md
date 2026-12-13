@@ -44,7 +44,9 @@
 
 餐饮下单已落库：`POST /api/dining/orders` 校验车次、乘车日期、上下车站与餐食数量单价，金额由后端按单价乘数量重算后写入 `he_dining_orders`，`GET /api/dining/orders` 返回当前用户的餐饮订单。
 
-[公开源码仓库](https://github.com/heqinjian/rail-journey-course) · [接口文档](24001010418-何秦剑-interface.md) · [数据库文档](24001010418-何秦剑-database.md) · [提示词记录](24001010418-何秦剑-prompt.md)
+[公开源码仓库](https://github.com/heqinjian/rail-journey-course)
+
+仓库只放前端 `frontend` 与后端 `backend` 源码，接口文档、数据库文档与提示词记录按学号-姓名单独提交，不入库。
 
 首页样式 `css/index_y_v50003.css`、图标字体 `fonts/iconfont.*` 与图片取自中国铁路12306官网，登录/注册页样式与图片取自 `kyfw.12306.cn/otn/resources`；餐饮实拍图取自中国铁路官方高铁餐食报道，站车照片为公开铁路实景图片，仅用于课程演示，版权归原权利人所有。
 
